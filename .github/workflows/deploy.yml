@@ -17,6 +17,10 @@ jobs:
           npm install
           npm run build
 
+      # Avec le SSR, Angular génère index.csr.html, mais Hostinger (statique) attend index.html
+      - name: Create index.html
+        run: cp dist/race-query/browser/index.csr.html dist/race-query/browser/index.html
+
       - name: Deploy to Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
