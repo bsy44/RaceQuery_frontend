@@ -10,6 +10,7 @@ import { RaceService } from '../../../races/services/race-service';
 import { RaceModel } from '../../../races/models/race.model';
 import { SeoService } from '../../../shared/services/seo.service';
 import { forkJoin } from 'rxjs';
+import {FeatureShortcuts} from '../feature-shortcuts/feature-shortcuts';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,6 +19,7 @@ import { forkJoin } from 'rxjs';
     TopStandings,
     SelectorYears,
     ComingRaces,
+    FeatureShortcuts,
   ],
   templateUrl: './dashboard.html',
   standalone: true,
@@ -37,7 +39,7 @@ export class Dashboard implements OnInit {
 
   ngOnInit() {
     this.seoService.updateMeta(
-      'Acceuil',
+      'Accueil',
       'Retouver les statistiques, classements, résultats de courses et télémétries des saisons de F1.'
     );
     this.load();

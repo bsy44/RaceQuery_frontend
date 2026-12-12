@@ -1,0 +1,35 @@
+<app-page-header
+  [title]="'Évolution du championnat'"
+  [subtitle]="'saison - ' + selectedYear"
+  [years]="years"
+  [selectedYear]="selectedYear"
+  [showBackButton]="true"
+  (selectedYearChange)="onYearChange($event)">
+</app-page-header>
+
+<div class="evolution-container">
+  @if (drivers().length > 0) {
+    <app-driver-filter [options]="driverOptions()" [(selected)]="selectedIds"></app-driver-filter>
+  }
+
+  <div class="chart-card">
+    @if (hasError()) {
+      <p class="message">Impossible de charger l'évolution du championnat.</p>
+    } @else if (isLoading() || !isBrowser()) {
+      <app-loading></app-loading>
+    } @else if (drivers().length === 0) {
+      <p class="message">Aucune course disputée pour la saison {{ selectedYear }}.</p>
+    } @else {
+      <div class="chart-scroll">
+        <div
+          echarts
+          class="chart"
+          role="img"
+          [attr.aria-label]="'Points cumulés des pilotes manche par manche, saison ' + selectedYear"
+          [options]="chartOptions()"
+          [initOpts]="initOpts">
+        </div>
+      </div>
+    }
+  </div>
+</div>

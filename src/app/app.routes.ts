@@ -23,6 +23,11 @@ export const routes: Routes = [
   {path: 'races', component: Race},
   {path: 'races/:season/:gpName/results', component: RaceResult},
   {path: 'races/:season/:gpName/details', component: RaceDetail},
+  {
+    path: 'standings/evolution',
+    // Chargé à la demande : ECharts ne pèse pas sur les autres pages
+    loadComponent: () => import('./home/components/championship-chart/championship-chart').then(m => m.ChampionshipChart)
+  },
   {path: '', redirectTo:'home', pathMatch: 'full' },
   {path: '**', component: Error }
 ];

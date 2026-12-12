@@ -5,6 +5,7 @@ import { delay, Observable, of, tap } from 'rxjs';
 import { DriverStats } from '../models/driverStats.model';
 import { environment } from '../../../environments/environment';
 import { SeasonResult } from '../models/season-result.model';
+import {ChampionshipEvolutionModel} from '../models/championshipEvolution.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +16,7 @@ export class DriverService {
 
   years: number[] = [];
   private cache = new Map<number, DriverModel[]>();
+  private evolutionCache = new Map<number, ChampionshipEvolutionModel>();
 
   constructor(private http: HttpClient) {
     const currentYear = new Date().getFullYear();
@@ -47,6 +49,18 @@ export class DriverService {
 
   getSeasonResult(season: number, driver_id: string): Observable<SeasonResult> {
     return this.http.get<SeasonResult>(`${this.API_URL}/drivers/${season}/${driver_id}/season-results`)
+  }
+
+  getChampionshipEvolution(): Observable<ChampionshipEvolutionModel> {
+    const year = this.selectedYear;
+
+    if (this.evolutionCache.has(year)) {
+      return of(this.evolutionCache.get(year)!);
+    }
+
+    return this.http.get<ChampionshipEvolutionModel>(`${this.API_URL}/drivers/${year}/championship-evolution`).pipe(
+      tap(data => this.evolutionCache.set(year, data))
+    );
   }
 
   setYear(year: number){
