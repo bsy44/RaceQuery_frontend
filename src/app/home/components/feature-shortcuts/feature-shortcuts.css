@@ -1,51 +1,36 @@
-.shortcuts-label {
-  font-size: 2.2rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: #fff;
-  border-left: 5px solid #FF1E1E;
-  padding-left: 20px;
-  margin: 0 0 20px;
-}
-
-.shortcuts-grid {
+/* Mêmes codes que les cartes de course (comming-races-card) */
+.features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
 }
 
 .feature-card {
-  background-color: #15151e;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  padding: 20px;
-  text-decoration: none;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  position: relative;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 140px;
+  padding: 20px;
   overflow: hidden;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  background-color: #15151e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.feature-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 3px;
-  background: #FF1E1E;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
+.feature-card:not(.disabled):hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
-.feature-card:hover:not(.disabled) {
-  border-color: rgba(255, 30, 30, 0.35);
-  background-color: #1a1a26;
-}
-
-.feature-card:hover:not(.disabled)::before {
-  transform: scaleX(1);
+.feature-card:focus-visible {
+  outline: 2px solid #FF1E1E;
+  outline-offset: 2px;
 }
 
 .feature-card.disabled {
@@ -53,62 +38,89 @@
   cursor: not-allowed;
 }
 
-.feature-icon {
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 30, 30, 0.1);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.feature-bg {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  font-size: 10rem;
+  color: #fff;
+  opacity: 0.05;
+  transform: translateY(-50%) rotate(-12deg);
+  transition: opacity 0.3s ease, color 0.3s ease, transform 0.5s ease;
 }
 
-.feature-icon svg {
-  width: 20px;
-  height: 20px;
+.feature-card:not(.disabled):hover .feature-bg {
+  color: #FF1E1E;
+  opacity: 0.2;
+  transform: translateY(-50%) rotate(-12deg) scale(1.05);
+}
+
+.feature-top,
+.feature-content {
+  position: relative;
+}
+
+.feature-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feature-badge {
+  padding: 5px 9px;
+  background: rgba(165, 164, 164, 0.2);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.feature-action {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FF1E1E;
 }
 
 .feature-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #fff;
   margin: 0;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fff;
 }
 
 .feature-desc {
-  font-size: 0.8rem;
-  color: #888;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.feature-arrow {
-  margin-top: auto;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #FF1E1E;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.feature-card:hover:not(.disabled) .feature-arrow {
-  opacity: 1;
-}
-
-.soon-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #888;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 4px;
-  padding: 2px 6px;
-  align-self: flex-start;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #a0a0a0;
 }
 
 @media (max-width: 900px) {
-  .shortcuts-label {
-    font-size: 1.75rem;
+  .features-grid {
+    gap: 15px;
+  }
+
+  .feature-card {
+    min-height: 120px;
+    padding: 14px;
+  }
+
+  .feature-title {
+    font-size: 1.1rem;
+  }
+
+  .feature-desc {
+    font-size: 0.75rem;
+  }
+
+  .feature-bg {
+    font-size: 7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .features-grid {
+    grid-template-columns: 1fr;
   }
 }

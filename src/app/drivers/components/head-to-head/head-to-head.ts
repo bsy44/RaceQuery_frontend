@@ -1,11 +1,11 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { forkJoin, Subscription } from 'rxjs';
+import { catchError, forkJoin, of, Subscription } from 'rxjs';
 import { DriverService } from '../../services/driver.service';
 import { DriverModel } from '../../models/driver.model';
-import { buildComparison, ComparisonSection } from '../../utils/head-to-head';
+import { buildComparison, ComparisonRow } from '../../utils/head-to-head';
+import { DriverPicker, TeamGroup } from '../driver-picker/driver-picker';
 import { PageHeader } from '../../../shared/components/page-header/page-header';
 import { Loading } from '../../../shared/components/loading/loading';
 import { ScrollTop } from '../../../shared/components/scroll-top/scroll-top';
@@ -13,19 +13,12 @@ import { ImgFallbackDirective } from '../../../shared/directives/img-fallback.di
 import { SeoService } from '../../../shared/services/seo.service';
 import { getDriverColor } from '../../../shared/team-colors';
 
-interface TeamGroup {
-  id: string;
-  name: string;
-  color: string;
-  drivers: DriverModel[];
-}
-
 type Side = 0 | 1;
 
 @Component({
   selector: 'app-head-to-head',
   standalone: true,
-  imports: [FormsModule, RouterLink, PageHeader, Loading, ScrollTop, ImgFallbackDirective],
+  imports: [DriverPicker, PageHeader, Loading, ScrollTop, ImgFallbackDirective],
   templateUrl: './head-to-head.html',
   styleUrl: './head-to-head.css'
 })
@@ -41,7 +34,7 @@ export class HeadToHead implements OnInit {
   readonly drivers = signal<DriverModel[]>([]);
   /** Identifiants des pilotes de gauche et de droite. */
   readonly selectedIds = signal<[string, string] | null>(null);
-  readonly sections = signal<ComparisonSection[]>([]);
+  readonly rows = signal<ComparisonRow[]>([]);
 
   readonly teams = computed<TeamGroup[]>(() => {
     const groups = new Map<string, TeamGroup>();
@@ -159,12 +152,15 @@ export class HeadToHead implements OnInit {
       results: this.driverService.getSeasonResult(year, id)
     }));
 
+    // Sans les qualifications, seule leur ligne reste vide : le reste de la comparaison est valable
+    const qualifying = this.driverService.getQualifyingResults(year).pipe(catchError(() => of(null)));
+
     this.statsRequest?.unsubscribe();
-    this.statsRequest = forkJoin([left, right])
+    this.statsRequest = forkJoin([left, right, qualifying])
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ([a, b]) => {
-          this.sections.set(buildComparison(a, b));
+        next: ([a, b, sessions]) => {
+          this.rows.set(buildComparison(a, b, sessions));
           this.isLoading.set(false);
         },
         error: () => this.fail()

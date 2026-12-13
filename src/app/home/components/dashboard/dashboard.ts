@@ -7,6 +7,7 @@ import { TeamStandingModel } from '../../../standings/models/teamStanding.model'
 import { SelectorYears } from '../../../shared/components/selector-years/selector-years';
 import { ComingRaces } from '../coming-races/coming-races';
 import { RaceService } from '../../../races/services/race-service';
+import { DriverService } from '../../../drivers/services/driver.service';
 import { RaceModel } from '../../../races/models/race.model';
 import { SeoService } from '../../../shared/services/seo.service';
 import { forkJoin } from 'rxjs';
@@ -28,6 +29,7 @@ import {FeatureShortcuts} from '../feature-shortcuts/feature-shortcuts';
 export class Dashboard implements OnInit {
   private readonly standingService = inject(StandingsService);
   private readonly raceService: RaceService = inject(RaceService);
+  private readonly driverService = inject(DriverService);
   private readonly seoService = inject(SeoService);
 
   isLoading = true;
@@ -42,6 +44,7 @@ export class Dashboard implements OnInit {
       'Accueil',
       'Retouver les statistiques, classements, résultats de courses et télémétries des saisons de F1.'
     );
+    this.syncYear(this.selectedYear);
     this.load();
   }
 
@@ -97,9 +100,15 @@ export class Dashboard implements OnInit {
   }
 
   onYearChange(year: number): void {
+    this.syncYear(year);
+    this.load();
+  }
+
+  /** Les pages ouvertes depuis l'accueil (évolution, face à face) reprennent son année. */
+  private syncYear(year: number): void {
     this.standingService.setYear(year);
     this.raceService.setYear(year);
-    this.load();
+    this.driverService.setYear(year);
   }
 
   get years(): number[] {

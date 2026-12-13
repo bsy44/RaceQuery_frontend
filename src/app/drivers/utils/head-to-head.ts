@@ -1,4 +1,5 @@
 import { DriverStats } from '../models/driverStats.model';
+import { QualifyingResult } from '../models/qualifying-result.model';
 import { SeasonResult } from '../models/season-result.model';
 
 export interface ComparedDriver {
@@ -14,11 +15,6 @@ export interface ComparisonRow {
   fills: [number, number];
   /** Index du pilote devant sur cette stat, null en cas d'égalité. */
   leader: 0 | 1 | null;
-}
-
-export interface ComparisonSection {
-  title: string;
-  rows: ComparisonRow[];
 }
 
 /** L'API renvoie "-" quand le pilote n'a pas pris part au Grand Prix. */
@@ -37,50 +33,71 @@ export function countRaceDuels(a: SeasonResult, b: SeasonResult): [number, numbe
     const posA = resultsA[gp];
     const posB = resultsB[gp];
     if (posA == null || posB == null || posA === ABSENT || posB === ABSENT) continue;
-
-    const rankA = typeof posA === 'number' ? posA : Infinity;
-    const rankB = typeof posB === 'number' ? posB : Infinity;
-    if (rankA !== rankB) duels[rankA < rankB ? 0 : 1]++;
+    addDuel(duels, posA, posB);
   }
   return duels;
 }
 
-export function buildComparison(a: ComparedDriver, b: ComparedDriver): ComparisonSection[] {
+/** Nombre de qualifications devant l'autre, sur les séances disputées par les deux pilotes. */
+export function countQualifyingDuels(
+  sessions: QualifyingResult[][],
+  familyNameA: string,
+  familyNameB: string
+): [number, number] {
+  const duels: [number, number] = [0, 0];
+
+  for (const session of sessions) {
+    const a = findByName(session, familyNameA);
+    const b = findByName(session, familyNameB);
+    if (a && b) addDuel(duels, a.position, b.position);
+  }
+  return duels;
+}
+
+/** Une position non numérique (DNF, DSQ, aucun temps) est battue par n'importe quel classement. */
+function addDuel(duels: [number, number], posA: number | string | null, posB: number | string | null) {
+  const rankA = typeof posA === 'number' ? posA : Infinity;
+  const rankB = typeof posB === 'number' ? posB : Infinity;
+  if (rankA !== rankB) duels[rankA < rankB ? 0 : 1]++;
+}
+
+/**
+ * Les séances n'ont pas d'identifiant pilote, et leurs prénoms, accents et numéros
+ * diffèrent de ceux de la liste des pilotes : seul le nom de famille est fiable.
+ */
+function findByName(session: QualifyingResult[], familyName: string): QualifyingResult | undefined {
+  const name = normalize(familyName);
+  return session.find(result => normalize(result.last_name) === name);
+}
+
+function normalize(name: string): string {
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+/** `sessions` vaut null si les qualifications n'ont pas pu être chargées. */
+export function buildComparison(
+  a: ComparedDriver,
+  b: ComparedDriver,
+  sessions: QualifyingResult[][] | null
+): ComparisonRow[] {
   const pair = (key: Exclude<keyof DriverStats, 'Driver'>): [number, number] =>
     [Number(a.stats[key]), Number(b.stats[key])];
 
   return [
-    {
-      title: 'Course',
-      rows: [
-        countRow('Duels en course', countRaceDuels(a.results, b.results), { hint: "Arrivées devant l'autre pilote" }),
-        countRow('Points', pair('points')),
-        rankRow('Position au championnat', pair('position')),
-        countRow('Victoires', pair('win')),
-        countRow('Podiums', pair('podium')),
-        countRow('Top 10', pair('top10')),
-        rankRow('Meilleur résultat', pair('best_result')),
-        rankRow('Arrivée moyenne', pair('avg_race_finish')),
-        countRow('Abandons', pair('dnf'), { lowerIsBetter: true }),
-      ]
-    },
-    {
-      title: 'Qualification',
-      rows: [
-        countRow('Pôle positions', pair('pole')),
-        countRow('Apparitions en Q3', pair('q3_appearance')),
-        rankRow('Meilleure qualification', pair('best_quali_result')),
-        rankRow('Position moyenne', pair('avg_qualifying_finish')),
-      ]
-    },
-    {
-      title: 'Sprint',
-      rows: [
-        countRow('Victoires sprint', pair('sprint_win')),
-        countRow('Podiums sprint', pair('sprint_podium')),
-        countRow('Pôles sprint', pair('sprint_pole')),
-      ]
-    }
+    countRow('Course', countRaceDuels(a.results, b.results)),
+    sessions
+      ? countRow(
+          'Qualification',
+          countQualifyingDuels(sessions, a.stats.Driver.familyName, b.stats.Driver.familyName)
+        )
+      : { label: 'Qualification', values: [null, null], fills: [0, 0], leader: null },
+    countRow('Points', pair('points')),
+    countRow('Victoires', pair('win')),
+    countRow('Podiums', pair('podium')),
+    rankRow('Position moyenne en course', pair('avg_race_finish')),
+    rankRow('Position moyenne en qualification', pair('avg_qualifying_finish')),
+    rankRow('Meilleur résultat', pair('best_result')),
+    countRow('DNF', pair('dnf'), { lowerIsBetter: true }),
   ];
 }
 

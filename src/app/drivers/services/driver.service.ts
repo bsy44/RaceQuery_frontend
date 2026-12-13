@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DriverModel } from '../models/driver.model';
-import { delay, Observable, of, tap } from 'rxjs';
+import { catchError, delay, forkJoin, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { DriverStats } from '../models/driverStats.model';
 import { environment } from '../../../environments/environment';
 import { SeasonResult } from '../models/season-result.model';
+import { QualifyingResult } from '../models/qualifying-result.model';
 import {ChampionshipEvolutionModel} from '../models/championshipEvolution.model';
 
 @Injectable({
@@ -17,6 +18,8 @@ export class DriverService {
   years: number[] = [];
   private cache = new Map<number, DriverModel[]>();
   private evolutionCache = new Map<number, ChampionshipEvolutionModel>();
+
+  private qualifyingCache = new Map<number, QualifyingResult[][]>();
 
   constructor(private http: HttpClient) {
     const currentYear = new Date().getFullYear();
@@ -49,6 +52,29 @@ export class DriverService {
 
   getSeasonResult(season: number, driver_id: string): Observable<SeasonResult> {
     return this.http.get<SeasonResult>(`${this.API_URL}/drivers/${season}/${driver_id}/season-results`)
+  }
+
+  /** Résultats de toutes les qualifications de la saison, un tableau par Grand Prix. */
+  getQualifyingResults(season: number): Observable<QualifyingResult[][]> {
+    if (this.qualifyingCache.has(season)) {
+      return of(this.qualifyingCache.get(season)!);
+    }
+
+    return this.http.get<{ round: number; event_date: string }[]>(`${this.API_URL}/races/${season}`).pipe(
+      map(races => races.filter(race => new Date(race.event_date.replace(' ', 'T')).getTime() < Date.now())),
+      switchMap(races => races.length
+        ? forkJoin(races.map(race => this.getRoundQualifying(season, race.round)))
+        : of([])),
+      tap(data => this.qualifyingCache.set(season, data))
+    );
+  }
+
+  private getRoundQualifying(season: number, round: number): Observable<QualifyingResult[]> {
+    return this.http.get<{ results?: QualifyingResult[] }>(`${this.API_URL}/races/${season}/${round}/Q-results`).pipe(
+      map(response => response.results ?? []),
+      // 404 : séance pas encore publiée. Les autres erreurs remontent, pour ne pas fausser le total
+      catchError((error: HttpErrorResponse) => error.status === 404 ? of([]) : throwError(() => error))
+    );
   }
 
   getChampionshipEvolution(): Observable<ChampionshipEvolutionModel> {
