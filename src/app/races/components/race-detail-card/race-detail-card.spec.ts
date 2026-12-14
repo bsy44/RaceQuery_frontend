@@ -28,9 +28,11 @@ describe('RaceCard', () => {
     expect(component).toBeTruthy();
   });
 
-  it('affiche la session et sa date', () => {
+  it('affiche la session à l\'heure locale du visiteur', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Course');
     expect(text).toContain('sept.');
+    const heure = new Date('2026-09-06T13:00:00Z').toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' });
+    expect(text).toContain(heure);
   });
 });
