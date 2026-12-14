@@ -1,13 +1,36 @@
-<div class="team-info" [ngClass]="team.Team.constructorId">
-  <app-go-back-button class="go-back-btn"></app-go-back-button>
+<section class="hero" [ngClass]="team.Team.constructorId">
+  <div class="banner">
+    <app-go-back-button class="go-back-btn"></app-go-back-button>
 
-  <h1 class="team-name">{{ team.Team.constructorName }}</h1>
-  <div class="team-identity">
-    <img src="/logos/{{ team.Team.constructorId }}.svg" alt="{{ team.Team.constructorName }}">
+    <h1 class="name">{{ team.Team.constructorName }}</h1>
 
-    <span class="vertical-separator"></span>
-
-    <span class="fi fi-{{ NAME_TO_ISO[team.Team.nationality] }} flag-icon"></span>
+    <div class="team">
+      <img [src]="'/logos/' + team.Team.constructorId + '.svg'" alt="">
+      <span class="separator"></span>
+      <span class="fi fi-{{ NAME_TO_ISO[team.Team.nationality] }} flag-icon" role="img" [attr.aria-label]="team.Team.nationality"></span>
+    </div>
   </div>
 
-</div>
+  <dl class="figures">
+    <div class="pos-{{ team.position }}">
+      <dt>Championnat</dt>
+      <dd>{{ team.position }}<small>{{ +team.position === 1 ? 'er' : 'ème' }}</small></dd>
+    </div>
+    <div>
+      <dt>Points</dt>
+      <dd>{{ team.points | number }}</dd>
+    </div>
+    <div>
+      <dt>Victoires</dt>
+      <dd>{{ team.win }}</dd>
+    </div>
+    <div>
+      <dt>Podiums</dt>
+      <dd>{{ team.podium }}</dd>
+    </div>
+    <div>
+      <dt>Poles</dt>
+      <dd>{{ team.pole }}</dd>
+    </div>
+  </dl>
+</section>

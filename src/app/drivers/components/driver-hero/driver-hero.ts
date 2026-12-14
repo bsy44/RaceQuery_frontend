@@ -16,7 +16,7 @@ import { ImgFallbackDirective } from '../../../shared/directives/img-fallback.di
     ImgFallbackDirective
   ],
   templateUrl: './driver-hero.html',
-  styleUrl: './driver-hero.css',
+  styleUrls: ['../../../shared/styles/hero.css', './driver-hero.css'],
 })
 export class DriverHero {
   protected readonly NAME_TO_ISO = NAME_TO_ISO;

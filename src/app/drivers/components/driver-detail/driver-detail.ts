@@ -17,7 +17,7 @@ import { Loading } from '../../../shared/components/loading/loading';
     Loading
   ],
   templateUrl: './driver-detail.html',
-  styleUrl: './driver-detail.css',
+  styleUrl: '../../../shared/styles/detail-page.css',
 })
 export class DriverDetail implements OnInit {
   private driverService = inject(DriverService);
