@@ -7,8 +7,47 @@
   padding: 20px 20px 50px;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.view-switch {
+  display: flex;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.view-switch button {
+  padding: 12px 20px;
+  background-color: #111215;
+  color: #c0c0c0;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-switch button:hover {
+  background-color: rgba(255, 30, 30, 0.2);
+}
+
+.view-switch button[aria-pressed="true"] {
+  background-color: #FF1E1E;
+  color: #fff;
+}
+
+.view-switch button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
 .chart-card {
-  height: 640px;
+  height: 800px;
   background-color: #15151e;
   border-radius: 10px;
   overflow: hidden;

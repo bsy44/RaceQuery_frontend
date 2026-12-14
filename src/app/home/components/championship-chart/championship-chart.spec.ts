@@ -3,6 +3,7 @@ import { of, throwError } from 'rxjs';
 
 import { ChampionshipChart } from './championship-chart';
 import { DriverService } from '../../../drivers/services/driver.service';
+import { TeamService } from '../../../teams/services/team-service';
 import { ChampionshipEvolutionModel } from '../../../drivers/models/championshipEvolution.model';
 
 const DATA: ChampionshipEvolutionModel = {
@@ -32,7 +33,18 @@ describe('ChampionshipChart', () => {
 
     await TestBed.configureTestingModule({
       imports: [ChampionshipChart],
-      providers: [{ provide: DriverService, useValue: service }]
+      providers: [
+        { provide: DriverService, useValue: service },
+        {
+          provide: TeamService,
+          useValue: {
+            getChampionshipEvolution: () => of({
+              rounds: DATA.rounds,
+              teams: [{ team: 'Haas F1 Team', team_id: 'haas', points: [4, 10] }]
+            })
+          }
+        }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ChampionshipChart);
@@ -57,6 +69,17 @@ describe('ChampionshipChart', () => {
     service.getChampionshipEvolution.and.returnValue(of({ ...DATA, drivers: [DATA.drivers[0]] }));
     component.onYearChange(2024);
     expect(component.selectedIds()).toEqual(['norris']);
+  });
+
+  it('affiche les constructeurs sans filtre et conserve la sélection de pilotes', () => {
+    component.selectedIds.set(['piastri']);
+    component.onViewChange('teams');
+    fixture.detectChanges();
+    expect(series().map(s => s.id)).toEqual(['haas']);
+    expect(fixture.nativeElement.querySelector('app-driver-filter')).toBeNull();
+
+    component.onViewChange('drivers');
+    expect(series().map(s => s.id)).toEqual(['piastri']);
   });
 
   it('signale une erreur de chargement', () => {
