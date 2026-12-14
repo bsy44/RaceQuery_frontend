@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { TopStandings } from './top-standings';
 
@@ -8,7 +9,8 @@ describe('TopStandings', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TopStandings]
+      imports: [TopStandings],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 
