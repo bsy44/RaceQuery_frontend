@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableResults } from './table-results';
+import { SessionResultTableComponent } from './table-results';
 
-describe('TableResults', () => {
-  let component: TableResults;
-  let fixture: ComponentFixture<TableResults>;
+describe('SessionResultTableComponent', () => {
+  let component: SessionResultTableComponent;
+  let fixture: ComponentFixture<SessionResultTableComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableResults]
+      imports: [SessionResultTableComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TableResults);
+    fixture = TestBed.createComponent(SessionResultTableComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
