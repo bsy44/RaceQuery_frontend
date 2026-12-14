@@ -1,22 +1,16 @@
-<div class="driver-container">
-  @if (driver){
-    <a class="link">
-      <div class="driver" [ngClass]="driver.team_id">
-        <div class="driver-name">
-          <span>{{ driver.fullName }}</span>
-        </div>
-        <div class="driver-team">
-          <span>{{ driver.team }}</span>
-        </div>
-        <div class="driver-info">
-          <div class="driver-nationality">
-            <span class="fi fi-{{ NAME_TO_ISO[driver.nationality] }} flag-icon"></span>
-          </div>
-          <div class="driver-number">
-            <span>{{ driver.driverNumber }}</span>
-          </div>
-        </div>
-      </div>
-    </a>
-  }
-</div>
+@if (driver) {
+  <div class="driver" [ngClass]="driver.team_id">
+    <div class="driver-name">
+      <span class="first-name">{{ firstName }}</span>
+      <span class="last-name">{{ driver.familyName }}</span>
+    </div>
+    <div class="driver-team">{{ driver.team }}</div>
+    <div class="driver-info">
+      <span class="fi fi-{{ NAME_TO_ISO[driver.nationality] }} flag-icon" role="img" [attr.aria-label]="driver.nationality"></span>
+      <span class="driver-number">{{ driver.driverNumber }}</span>
+    </div>
+    <div class="bubble">
+      <img [src]="'/drivers/' + season + '/' + driver.driverId + '.png'" alt="" appImgFallback="/drivers/default.png">
+    </div>
+  </div>
+}

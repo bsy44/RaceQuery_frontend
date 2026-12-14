@@ -1,96 +1,95 @@
-.flag-icon {
-  font-size: 3rem;
-  border-radius: 5px;
-}
-
-.link {
-  text-decoration: none;
-  color: inherit;
-}
-
 .driver {
+  --bubble: 128px;
   position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 210px;
+  padding: 20px;
   overflow: hidden;
   border-radius: 10px;
-  padding: 25px;
-  cursor: pointer;
-  height: 160px;
+  color: #fff;
   transition: transform 0.3s ease;
-}
-
-.driver::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%);
-  background-size: 20px 20px;
-  pointer-events: none;
-}
-
-.driver > * {
-  position: relative;
-  z-index: 1;
 }
 
 .driver:hover {
   transform: translateY(-5px);
 }
 
-.driver-info{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.driver-number {
-  font-size: 4rem;
-  font-weight: 800;
-  color: var(--driver-number);
+/* Un seul pan oblique plus sombre, derrière la bulle */
+.driver::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 55%, rgba(0, 0, 0, 0.25) 55.3%);
 }
 
 .driver-name {
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.first-name {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.last-name {
   font-size: 1.5rem;
   font-weight: 900;
-  margin-bottom: 10px;
-  line-height: 1;
 }
 
 .driver-team {
-  color: white;
-  font-size: 1.2rem;
-  font-weight: 900;
-  margin-bottom: 15px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
+.driver-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+}
 
-@media (max-width: 768px) {
-  .driver {
-    height: auto;
-    padding: 15px;
-  }
+.flag-icon {
+  font-size: 2.2rem;
+  border-radius: 4px;
+}
 
-  .driver-name {
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-  }
+.driver-number {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--driver-number);
+}
 
-  .driver-team {
-    font-size: 0.9rem;
-    margin-bottom: 15px;
-  }
+.bubble {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  box-sizing: border-box;
+  width: var(--bubble);
+  height: var(--bubble);
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #2b2f42, #15151e);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
 
-  .flag-icon {
-    font-size: 2.5rem;
-  }
-
-  .driver-number {
-    font-size: 2.8rem;
-  }
+/* Même cadrage que la page face à face */
+.bubble img {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 190%;
+  transform: translateX(-50%);
 }
 
 .mercedes {
