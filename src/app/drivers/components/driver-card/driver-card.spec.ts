@@ -25,6 +25,17 @@ describe('DriverCard', () => {
     expect(card.querySelector('.first-name')?.textContent).toBe('Charles');
     expect(card.querySelector('.last-name')?.textContent).toBe('Leclerc');
     expect(card.querySelector('.driver-number')?.textContent).toBe('16');
-    expect(card.querySelector('img')?.getAttribute('src')).toBe('/drivers/2026/leclerc.png');
+    expect(card.querySelector('img')?.getAttribute('src')).toBe('/driver-profile/2026/leclerc.png');
+  });
+
+  it('se replie sur la photo de la saison, puis sur la silhouette', () => {
+    const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
+    const srcAfterError = () => {
+      img.dispatchEvent(new Event('error'));
+      return img.getAttribute('src');
+    };
+    expect(srcAfterError()).toBe('/drivers/2026/leclerc.png');
+    expect(srcAfterError()).toBe('/drivers/default.png');
+    expect(srcAfterError()).toBe('/drivers/default.png');
   });
 });

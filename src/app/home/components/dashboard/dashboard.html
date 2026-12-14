@@ -20,7 +20,7 @@
               class="portrait"
               [src]="'/drivers/' + selectedYear + '/' + driver.id + '.png'"
               alt=""
-              appImgFallback="/drivers/default.png">
+              [appImgFallback]="['/driver-profile/' + selectedYear + '/' + driver.id + '.png', '/drivers/default.png']">
           </a>
         }
         @if (championTeam(); as team) {
@@ -97,7 +97,7 @@
                 @for (rival of rivals; track rival.id) {
                   <span class="rival" [style.--team]="rival.color">
                     <span class="avatar">
-                      <img [src]="'/drivers/' + selectedYear + '/' + rival.id + '.png'" alt="" appImgFallback="/drivers/default.png">
+                      <img [src]="'/drivers/' + selectedYear + '/' + rival.id + '.png'" alt="" [appImgFallback]="['/driver-profile/' + selectedYear + '/' + rival.id + '.png', '/drivers/default.png']">
                     </span>
                     <span class="rival-name">{{ rival.lastName }}</span>
                     <span class="rival-points">{{ rival.points }} pts</span>

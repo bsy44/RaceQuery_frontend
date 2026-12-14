@@ -32,7 +32,7 @@
               <img class="avatar"
                 [src]="'/drivers/' + selectedYear + '/' + item.driver.driverId + '.png'"
                 alt=""
-                appImgFallback="/drivers/default.png">
+                [appImgFallback]="['/driver-profile/' + selectedYear + '/' + item.driver.driverId + '.png', '/drivers/default.png']">
             <h2 class="name">{{ item.driver.fullName }}</h2>
             <p class="team">{{ item.driver.team }}</p>
 

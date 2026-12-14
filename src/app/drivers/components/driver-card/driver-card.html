@@ -10,7 +10,10 @@
       <span class="driver-number">{{ driver.driverNumber }}</span>
     </div>
     <div class="bubble">
-      <img [src]="'/drivers/' + season + '/' + driver.driverId + '.png'" alt="" appImgFallback="/drivers/default.png">
+      <img
+        [src]="'/driver-profile/' + season + '/' + driver.driverId + '.png'"
+        alt=""
+        [appImgFallback]="['/drivers/' + season + '/' + driver.driverId + '.png', '/drivers/default.png']">
     </div>
   </div>
 }
