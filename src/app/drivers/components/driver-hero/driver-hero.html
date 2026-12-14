@@ -1,45 +1,52 @@
-<div class="driver-card" [ngClass]="driver.Driver.team_id">
-  <div class="btn-container">
+<section class="hero" [ngClass]="driver.Driver.team_id" [style.--team]="teamColor">
+  <div class="banner">
     <app-go-back-button></app-go-back-button>
+
+    <h1 class="name"><small>{{ firstName }}</small> {{ driver.Driver.familyName }}</h1>
+
+    <div class="team">
+      <img [src]="'/logos/' + driver.Driver.team_id + '.svg'" alt="">
+      {{ driver.Driver.team }}
+    </div>
+
+    <div class="identity">
+      <span class="number">{{ driver.Driver.driverNumber }}</span>
+      <span class="fi fi-{{ NAME_TO_ISO[driver.Driver.nationality] }} flag-icon" role="img" [attr.aria-label]="driver.Driver.nationality"></span>
+      @if (driver.Driver.date_of_birth) {
+        <span class="birth">
+          {{ getAge(driver.Driver.date_of_birth) }} ans
+          <small>{{ driver.Driver.date_of_birth | date: 'dd/MM/yyyy' }}</small>
+        </span>
+      }
+    </div>
+
+    <img
+      class="portrait"
+      [src]="'/drivers/' + season + '/' + driver.Driver.driverId + '.png'"
+      alt=""
+      [appImgFallback]="['/driver-profile/' + season + '/' + driver.Driver.driverId + '.png', '/drivers/default.png']">
   </div>
 
-  <div class="absolute-team-logo">
-    <img src="/logos/{{ driver.Driver.team_id }}.svg" alt="{{ driver.Driver.team }}">
-  </div>
-
-  <div class="bg-number">{{ driver.Driver.driverNumber }}</div>
-
-    <div class="card-visual">
-        <div class="img-wrapper">
-            <img [src]="'/drivers/' + season + '/' + driver.Driver.driverId + '.png'"
-                 alt="{{ driver.Driver.driverId }}"
-                 appImgFallback="/drivers/default.png">
-        </div>
+  <dl class="figures">
+    <div class="pos-{{ driver.position }}">
+      <dt>Championnat</dt>
+      <dd>{{ driver.position }}<small>{{ driver.position === '1' ? 'er' : 'ème' }}</small></dd>
     </div>
-
-  <div class="card-content">
-
-    <div class="driver-header">
-      <span class="fi fi-{{ NAME_TO_ISO[driver.Driver.nationality] }} flag-icon"></span>
-
-      <div class="identity">
-        <h1 class="last-name">{{ driver.Driver.fullName }}</h1>
-      </div>
+    <div>
+      <dt>Points</dt>
+      <dd>{{ driver.points | number }}</dd>
     </div>
-
-    <div class="driver-team">
-      <span class="team-label">Écurie</span>
-      <span class="team-name">{{ driver.Driver.team }}</span>
+    <div>
+      <dt>Victoires</dt>
+      <dd>{{ driver.win }}</dd>
     </div>
-
-    <div class="driver-meta">
-      <div class="meta-item">
-        <i class="icon-calendar"></i> <span>{{ driver.Driver.date_of_birth | date: "dd/MM/yyyy" }}</span>
-      </div>
-      <div class="separator"></div>
-      <div class="meta-item">
-        <span>{{ driver.Driver.date_of_birth ? getAge(driver.Driver.date_of_birth) : 'N/A' }} ans</span>
-      </div>
+    <div>
+      <dt>Podiums</dt>
+      <dd>{{ driver.podium }}</dd>
     </div>
-  </div>
-</div>
+    <div>
+      <dt>Poles</dt>
+      <dd>{{ driver.pole }}</dd>
+    </div>
+  </dl>
+</section>

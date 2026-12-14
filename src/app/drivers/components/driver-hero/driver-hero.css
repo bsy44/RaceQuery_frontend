@@ -1,92 +1,85 @@
-.driver-card {
-  display: flex;
-  position: relative;
+.hero {
   overflow: hidden;
-  background-color: var(--team-color);
-  background-image:
-    repeating-linear-gradient(120deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0) 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px),
-    linear-gradient(105deg, var(--team-color) 20%, #0e101b 100%);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.1);
-  color: white;
+  background-color: #1c1f2e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #fff;
 }
 
-.btn-container{
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 2;
-}
-
-.absolute-team-logo {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  height: clamp(40px, 8vw, 70px);
-  width: auto;
-  z-index: 10;
-  opacity: 0.9;
-}
-
-.absolute-team-logo img {
-  height: 100%;
-  width: auto;
-}
-
-.bg-number {
-  position: absolute;
-  right: 40px;
-  bottom: 10px;
-  font-size: clamp(6rem, 10vw, 10rem);
-  font-weight: 900;
-  color: var(--driver-number);
-  z-index: 0;
-  line-height: 1;
-}
-
-.card-visual {
-  flex: 0 0 25%;
+.banner {
   position: relative;
-  z-index: 1;
-}
-
-.img-wrapper {
-  height: 100%;
-  width: 100%;
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-}
-
-.img-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.4s ease;
-}
-
-.aston_martin .absolute-team-logo {
-  height: 40px !important;
-
-
-  top: 25px;
-  right: 25px;
-}
-
-.card-content {
-  flex: 1;
-  padding: 2rem;
+  z-index: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  z-index: 1;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 400px;
+  padding: 25px 30px;
+  overflow: hidden;
 }
 
-.driver-header {
+/* Même pan oblique que les cartes champion de l'accueil */
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 52%;
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--team), color-mix(in srgb, var(--team) 45%, #15151e));
+  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.portrait {
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  z-index: -1;
+  height: 95%;
+}
+
+.name {
+  margin: 28px 0 0;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.name small {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.42em;
+  font-weight: 700;
+}
+
+.team {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
+  gap: 20px;
+  margin-top: 18px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #c0c0c0;
+}
+
+.team img {
+  height: 56px;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: auto;
+}
+
+.number {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--driver-number, #fff);
 }
 
 .flag-icon {
@@ -94,167 +87,154 @@
   border-radius: 4px;
 }
 
-.identity {
-  display: flex;
-  flex-direction: column;
+.birth {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.birth small {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #a0a0a0;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  background-color: #15151e;
+  border-top: 3px solid var(--team);
+}
+
+.figures div {
+  padding: 22px 30px;
+}
+
+.figures div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.figures dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a0a0a0;
+}
+
+.figures dd {
+  margin: 10px 0 0;
+  font-size: 2.2rem;
+  font-weight: 900;
   line-height: 1;
 }
 
-.last-name {
-  font-size: clamp(2rem, 4cqi, 3.5rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  margin: 0;
+.figures dd small {
+  font-size: 0.5em;
 }
 
-.driver-team{
-  padding-bottom: 10px;
-}
+.pos-1 dd { color: #f5c400; }
+.pos-2 dd { color: #d0d0d0; }
+.pos-3 dd { color: #cd7f32; }
 
-.team-label {
-  display: block;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: white;
-  filter: brightness(1.5);
-  margin-bottom: 0.2rem;
-}
-
-.team-name {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.driver-meta {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 1rem;
-  color: white;
-  background: rgba(0, 0, 0, 0.31);
-  padding: 0.5rem 1rem;
-  border-radius: 50px;
-  align-self: flex-start;
-  backdrop-filter: blur(5px);
-}
-
-.separator {
-  width: 1px;
-  height: 15px;
-  background-color: rgba(255,255,255,0.3);
-}
-
-
-@media screen and (max-width: 900px) {
-  .driver-card {
-    flex-direction: column;
-    height: auto;
-    max-width: 450px;
-    margin: 2rem auto;
-    border-radius: 12px;
+@media (max-width: 900px) {
+  .banner {
+    height: 340px;
+    padding: 18px;
   }
 
-  .card-visual {
-    flex: none;
+  .banner::before {
+    left: 45%;
+  }
+
+  .portrait {
+    right: -30px;
+    height: 72%;
+  }
+
+  .name {
+    margin-top: 18px;
+    font-size: clamp(1.1rem, 5.3vw, 3rem);
+  }
+
+  .team {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  .team img {
+    height: 40px;
+    max-width: 80px;
+  }
+
+  .identity {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    max-width: 50%;
+  }
+
+  .number {
     width: 100%;
-    height: 300px;
-  }
-
-  .img-wrapper img {
-    object-position: top center;
-    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-  }
-
-  .card-content {
-    padding: 1.5rem;
-    margin-top: -40px;
-    z-index: 5;
-  }
-
-  .last-name {
-    font-size: 2.5rem;
-  }
-
-  .bg-number {
-    font-size: 5rem;
-    right: 15px;
-    bottom: 60px;
-  }
-
-  .absolute-team-logo {
-    top: 20px;
-    right: 20px;
-    height: 50px;
-    opacity: 1;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-  }
-
-  .driver-header {
-    gap: 1rem;
-    margin-bottom: 1rem;
-    border-bottom: none;
+    font-size: 3.4rem;
   }
 
   .flag-icon {
-    font-size: 2.5rem;
+    font-size: 1.9rem;
   }
 
-  .aston_martin .absolute-team-logo,
-  .audi .absolute-team-logo{
-    height: 30px !important;
-    top: 15px;
-    right: 15px;
+  .figures {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .figures div {
+    grid-column: span 2;
+    padding: 16px 18px;
+  }
+
+  .figures div:nth-child(-n + 2) {
+    grid-column: span 3;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .figures div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .figures dt {
+    font-size: 0.75rem;
+  }
+
+  .figures dd {
+    font-size: 1.7rem;
   }
 }
 
-@media screen and (max-width: 480px) {
-  .driver-card {
-    width: 95%;
-    margin: 1rem auto;
+/* Nom de l'écurie sous le logo, pour ne pas mordre sur le pan coloré */
+@media (max-width: 600px) {
+  .team {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
-
-  .card-visual {
-    height: 250px;
-  }
-
-  .last-name {
-    font-size: 2rem;
-  }
-
-  .bg-number {
-    font-size: 4rem;
-  }
-
-  .driver-meta {
-    font-size: 0.85rem;
-    flex-wrap: wrap;
-  }
-
-  .team-name {
-    position: relative;
-    z-index: 6;
-    font-size: 1.5rem;
-    word-wrap: break-word;
-  }
-
 }
 
+/* Numéros aux couleurs des écuries */
+.mercedes .number { color: #000; -webkit-text-stroke: 2px white; }
+.red_bull { --driver-number: #e4202d; }
+.mclaren { --driver-number: #ff8700; }
+.alpine .number { -webkit-text-stroke: 2px #f38fb9; }
+.haas { --driver-number: #D3172B; }
+.rb .number { -webkit-text-stroke: 2px #6a93f6; }
+.williams .number,
+.sauber .number,
+.alfa .number { padding-right: 8px; font-style: italic; }
+.sauber { --driver-number: #52e252; }
+.alfa { --driver-number: #c92d4b; }
 
-.mercedes {--team-color: #00d2be; .bg-number {color: #000000;-webkit-text-stroke: 2px white;} }
-.ferrari { --team-color: #a50e0e; --driver-number: #fff; }
-.red_bull {--team-color: #1e41ff; --driver-number: #e4202d; .driver-number{ letter-spacing: -6px;}}
-.mclaren { --team-color: #ff8700; --driver-number: #ff8700; }
-.aston_martin { --team-color: #006f62; --driver-number: #fff; }
-.alpine { --team-color: #2293d1; --driver-number: #fff; .bg-number{ -webkit-text-stroke: 2px #f38fb9 }}
-.haas { --team-color: #d3d3d3; --driver-number: #D3172B; }
-.rb {--team-color: #6a93f6;
-  .bg-number {color: #fff; -webkit-text-stroke: 2px var(--team-color);letter-spacing: -8px;}
-  .absolute-team-logo{filter: brightness(0) invert(1);}
+/* Logos trop sombres pour le fond */
+.rb .team img,
+.audi .team img,
+.cadillac .team img,
+.alphatauri .team img {
+  filter: brightness(0) invert(1);
 }
-.audi {--team-color: #F50537; --driver-number: #fff; .absolute-team-logo{ filter: brightness(0) invert(1);}}
-.cadillac {--team-color: #909090; --driver-number: #fff; .absolute-team-logo{ filter: brightness(0) invert(1);}}
-.williams { --team-color: #005aff; --driver-number: #fff; .bg-number{ font-style: italic }}
-.sauber { --team-color: #52e252; --driver-number: #52e252; .bg-number{ font-style: italic } }
-.alphatauri { --team-color: #002841; .absolute-team-logo{ filter: brightness(0) invert(1);} }
-.alfa { --team-color: #88172a; --driver-number: #88172a; .bg-number{font-style: italic} }

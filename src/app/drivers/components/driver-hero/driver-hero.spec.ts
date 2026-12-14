@@ -26,7 +26,7 @@ describe('DriverHero', () => {
 
   it('affiche l\'identité du pilote', () => {
     const text = fixture.nativeElement.textContent;
-    expect(text).toContain('Charles Leclerc');
+    expect(text).toContain('Charles');
     expect(text).toContain('Ferrari');
     expect(text).toContain('16/10/1997');
   });

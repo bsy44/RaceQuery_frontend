@@ -11,6 +11,7 @@ export const NAME_TO_ISO: Record<string, string> = {
 
   // --- B ---
   "Bahrain": "bh",
+  "Barcelona": "es",
   "Belgium": "be",
   "Belgian":"be",
   "Brazil": "br",
