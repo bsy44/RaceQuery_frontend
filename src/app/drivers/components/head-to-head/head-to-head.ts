@@ -1,6 +1,6 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, forkJoin, of, Subscription } from 'rxjs';
 import { DriverService } from '../../services/driver.service';
 import { DriverModel } from '../../models/driver.model';
@@ -25,6 +25,7 @@ type Side = 0 | 1;
 export class HeadToHead implements OnInit {
   private readonly driverService = inject(DriverService);
   private readonly seoService = inject(SeoService);
+  private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private driversRequest?: Subscription;
   private statsRequest?: Subscription;
@@ -71,6 +72,11 @@ export class HeadToHead implements OnInit {
   });
 
   ngOnInit() {
+    // Duo demandé par le lien (?a=norris&b=hamilton) ; ignoré s'il n'existe pas cette saison
+    const { a, b } = this.route.snapshot.queryParams;
+    if (a && b && a !== b) {
+      this.selectedIds.set([a, b]);
+    }
     this.loadDrivers();
   }
 

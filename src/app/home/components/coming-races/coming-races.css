@@ -3,6 +3,21 @@ app-loading{
   border-radius: 12px;
 }
 
+.see-more {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  margin-left: 15px;
+  color: #FF1E1E;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.see-more:hover {
+  color: #fff;
+}
+
 .race-grid {
   display: grid;
   justify-content: center;

@@ -1,148 +1,379 @@
 .dashboard-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 20px 30px 80px;
   display: flex;
   flex-direction: column;
   gap: 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px 30px 80px;
 }
 
 .dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
 }
 
 .dash-title {
+  padding-left: 20px;
+  border-left: 5px solid #FF1E1E;
   font-size: 2.2rem;
   font-weight: 900;
   text-transform: uppercase;
   color: #fff;
-  border-left: 5px solid #FF1E1E;
-  padding-left: 20px;
 }
 
-.next-race-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex: 1;
-}
-
-.standings-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.features-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: #a0a0a0;
-  border-left: 3px solid #FF1E1E;
-  padding-left: 12px;
-  margin-bottom: 20px;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.feature-card {
-  background-color: #15151e;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  padding: 20px;
+a {
+  color: inherit;
   text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid #FF1E1E;
+  outline-offset: 2px;
+}
+
+.half-grid,
+.analyses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+/* Fond des cartes de l'accueil (app-card), avec un pan oblique à la couleur de l'écurie */
+.champion {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  position: relative;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 360px;
+  padding: 25px;
   overflow: hidden;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  background-color: #1c1f2e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
 }
 
-.feature-card::before {
+.champion::before {
   content: '';
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 3px;
-  background: #FF1E1E;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
+  inset: 0 0 0 48%;
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--team), color-mix(in srgb, var(--team) 45%, #15151e));
+  clip-path: polygon(32% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.feature-card:hover {
-  border-color: rgba(255, 30, 30, 0.35);
-  background-color: #1a1a26;
+.champion img {
+  position: absolute;
+  z-index: -1;
+  transition: transform 0.3s ease;
+  transform-origin: bottom;
 }
 
-.feature-card:hover::before {
-  transform: scaleX(1);
+.portrait {
+  right: 3%;
+  bottom: 0;
+  height: 94%;
 }
 
-.feature-icon {
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 30, 30, 0.1);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.car {
+  right: 3%;
+  bottom: 70px;
+  width: 80%;
 }
 
-.feature-icon svg {
-  width: 20px;
-  height: 20px;
+.champion:hover img {
+  transform: scale(1.03);
 }
 
-.feature-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+/* Titre des cartes de l'accueil, réduit pour ne pas mordre sur le pan coloré */
+.champion-role {
+  font-size: clamp(0.8rem, 1.25vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #d6d9dd;
+}
+
+.champion-role i {
+  margin-right: 6px;
+  color: #f5c400;
+}
+
+.champion-name {
+  margin-top: 34px;
+  font-size: clamp(1.8rem, 2.9vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   color: #fff;
-  margin: 0;
 }
 
-.feature-desc {
-  font-size: 0.8rem;
-  color: #888;
-  margin: 0;
-  line-height: 1.5;
+.champion-name small {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.5em;
+  font-weight: 700;
 }
 
-.feature-arrow {
-  margin-top: auto;
-  font-size: 0.75rem;
+.champion-team {
+  margin-top: 14px;
   font-weight: 600;
+  color: #a0a0a0;
+}
+
+.champion-points {
+  margin-top: auto;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.champion-points small {
+  font-size: 0.55em;
+}
+
+.race {
+  display: grid;
+  gap: 8px;
+}
+
+.race-name {
+  font-size: 1.3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 0.2s;
+}
+
+.race:hover .race-name {
   color: #FF1E1E;
+}
+
+.race-date {
+  font-size: 0.85rem;
+  color: #a0a0a0;
+}
+
+.analyses {
+  gap: 25px;
+}
+
+.analysis {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
   display: flex;
-  align-items: center;
-  gap: 4px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  background-color: #15151e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
 }
 
-.feature-card:hover .feature-arrow {
-  opacity: 1;
+.analysis:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
-@media (max-width: 900px) {
-  .dash-title{
+.analysis-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.analysis-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.see {
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #FF1E1E;
+}
+
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  margin: 6px 56px 6px 0;
+}
+
+.chart svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart polyline {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-label {
+  position: absolute;
+  left: calc(100% + 10px);
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.rivals {
+  position: relative;
+  margin: auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  --avatar: 130px;
+}
+
+.rival {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+/* Même cadrage que la page face à face */
+.avatar {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--avatar);
+  height: var(--avatar);
+  overflow: hidden;
+  border: 4px solid var(--team);
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #1c1f2e, color-mix(in srgb, var(--team) 55%, #15151e));
+}
+
+.avatar img {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 190%;
+  transform: translateX(-50%);
+}
+
+.rival-name {
+  margin-top: 6px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.rival-points {
+  font-size: 0.85rem;
+  color: #a0a0a0;
+}
+
+.versus {
+  position: absolute;
+  top: calc(var(--avatar) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #FF1E1E;
+}
+
+.skeleton {
+  height: 300px;
+}
+
+.skeleton.tall {
+  height: 380px;
+}
+
+.status {
+  padding: 100px 20px;
+  text-align: center;
+  color: #a0a0a0;
+}
+
+.status button {
+  padding: 12px 20px;
+  background-color: #FF1E1E;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1250px) {
+  .portrait {
+    right: 0;
+    height: 80%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .half-grid,
+  .analyses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-container {
+    gap: 30px;
+    padding: 20px 15px 60px;
+  }
+
+  .half-grid {
+    gap: 30px;
+  }
+
+  .dash-title {
     font-size: 1.75rem;
   }
 
-  .standings-grid {
-    grid-template-columns: 1fr;
+  .champion {
+    height: 300px;
+    padding: 18px;
   }
 
-  .dashboard-container {
-    padding: 20px 15px 60px;
+  .champion::before {
+    clip-path: polygon(66% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .champion-role {
+    font-size: 0.75rem;
+  }
+
+  .champion-name {
+    margin-top: 24px;
+    font-size: 1.5rem;
+  }
+
+  .portrait {
+    right: -14px;
+    height: 78%;
+  }
+
+  .champion-points {
+    font-size: 1.5rem;
+  }
+
+  .analysis-title {
+    font-size: 1rem;
+  }
+
+  .rivals {
+    --avatar: 92px;
+  }
+
+  .versus {
+    font-size: 1.1rem;
   }
 }

@@ -4,6 +4,10 @@
 
   <i card-icon class="fa-solid fa-flag-checkered"></i>
 
+  <a card-actions routerLink="/races" class="see-more">
+    Tout voir <i class="fa-solid fa-arrow-right"></i>
+  </a>
+
   <div class="race-grid">
     @for (race of races; track race.round) {
       <a [routerLink]="race.isFinished

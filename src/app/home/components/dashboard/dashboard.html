@@ -1,33 +1,126 @@
 <div class="dashboard-container">
   <div class="dashboard-header">
     <h1 class="dash-title">Accueil</h1>
-    <app-year-selector
-      [years]="years"
-      [selectedYear]="selectedYear"
-      (selectedYearChange)="onYearChange($event)">
-    </app-year-selector>
+    <app-year-selector [years]="years" [selectedYear]="selectedYear" (selectedYearChange)="load($event)"></app-year-selector>
   </div>
 
-  <div class="section-full">
-    <app-coming-races
-      [title]="displayTitle"
-      [races]="displayRaces"
-      [year]="selectedYear"
-      [isLoading]="isLoading">
-    </app-coming-races>
-  </div>
+  @if (data(); as season) {
+    @if (isSeasonOver()) {
+      <div class="half-grid">
+        @if (leader(); as driver) {
+          <a class="champion" [routerLink]="['/pilotes', selectedYear, driver.id]" [style.--team]="driver.color">
+            <span class="champion-role">
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              Champion pilotes
+            </span>
+            <span class="champion-name"><small>{{ driver.firstName }}</small> {{ driver.lastName }}</span>
+            <span class="champion-team">{{ driver.team }}</span>
+            <span class="champion-points">{{ driver.points }} <small>PTS</small></span>
+            <img
+              class="portrait"
+              [src]="'/drivers/' + selectedYear + '/' + driver.id + '.png'"
+              alt=""
+              appImgFallback="/drivers/default.png">
+          </a>
+        }
+        @if (championTeam(); as team) {
+          <a
+            class="champion"
+            [routerLink]="['/teams', selectedYear, team.Team.constructorId]"
+            [style.--team]="teamColor(team.Team.constructorId)">
+            <span class="champion-role">
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              Champion constructeurs
+            </span>
+            <span class="champion-name">{{ team.Team.constructorName }}</span>
+            <span class="champion-points">{{ +team.points }} <small>PTS</small></span>
+            <img class="car" [src]="'/team-car/' + selectedYear + '/' + team.Team.constructorId + '.avif'" alt="">
+          </a>
+        }
+      </div>
+    } @else if (nextRace()) {
+      <app-card title="Prochaine course">
+        <i card-icon class="fa-solid fa-calendar-days"></i>
+        @if (nextRace(); as race) {
+          <a
+            class="race"
+            [routerLink]="['/races', selectedYear, slugify(race.gpName), 'details']"
+            [state]="{ round: race.round, race: race.gpName }">
+            <span class="race-name">{{ race.gpName }}</span>
+            <span class="race-date">{{ nextRaceDate() | date: "EEEE d MMMM, HH'h'mm" }}</span>
+          </a>
+        }
+      </app-card>
+    }
 
-  <div class="standings-grid">
-    <div class="standing-col">
-      <app-top-standings [type]="'drivers'" [top5]="top5Drivers" [isLoading]="isLoading"></app-top-standings>
+    <app-coming-races [title]="races().title" [races]="races().list" [year]="selectedYear" [isLoading]="false"></app-coming-races>
+
+    @if (leader()) {
+      <div class="half-grid">
+        <app-top-standings type="drivers" [top5]="season.standings.slice(0, 4)"></app-top-standings>
+        <app-top-standings type="teams" [top5]="season.teams.slice(0, 4)"></app-top-standings>
+      </div>
+
+      <app-card title="Analyses">
+        <i card-icon class="fa-solid fa-chart-simple"></i>
+
+        <div class="analyses">
+          @if (chart(); as lines) {
+            <a class="analysis" routerLink="/standings/evolution">
+              <span class="analysis-head">
+                <span class="analysis-title">Évolution du championnat</span>
+                <span class="see">Voir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </span>
+              <span class="chart">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  @for (line of lines; track line.code) {
+                    <polyline [attr.points]="line.points" [attr.stroke]="line.color"></polyline>
+                  }
+                </svg>
+                @for (line of lines; track line.code) {
+                  <span class="chart-label" [style.top.%]="line.labelY" [style.color]="line.color">{{ line.code }}</span>
+                }
+              </span>
+            </a>
+          }
+
+          @if (titleRivals(); as rivals) {
+            <a
+              class="analysis"
+              routerLink="/pilotes/face-to-face"
+              [queryParams]="{ a: rivals[0].id, b: rivals[1].id }">
+              <span class="analysis-head">
+                <span class="analysis-title">Face à face</span>
+                <span class="see">Voir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </span>
+              <span class="rivals">
+                @for (rival of rivals; track rival.id) {
+                  <span class="rival" [style.--team]="rival.color">
+                    <span class="avatar">
+                      <img [src]="'/drivers/' + selectedYear + '/' + rival.id + '.png'" alt="" appImgFallback="/drivers/default.png">
+                    </span>
+                    <span class="rival-name">{{ rival.lastName }}</span>
+                    <span class="rival-points">{{ rival.points }} pts</span>
+                  </span>
+                }
+                <span class="versus" aria-hidden="true">VS</span>
+              </span>
+            </a>
+          }
+        </div>
+      </app-card>
+    }
+  } @else if (hasError()) {
+    <div class="status">
+      <p>Impossible de charger la saison {{ selectedYear }}.</p>
+      <button type="button" (click)="load(selectedYear)">Réessayer</button>
     </div>
-
-    <div class="standing-col">
-      <app-top-standings [type]="'teams'" [top5]="top5Teams" [isLoading]="isLoading"></app-top-standings>
+  } @else {
+    <div class="skeleton tall"><app-loading></app-loading></div>
+    <div class="skeleton"><app-loading></app-loading></div>
+    <div class="half-grid">
+      <div class="skeleton"><app-loading></app-loading></div>
+      <div class="skeleton"><app-loading></app-loading></div>
     </div>
-  </div>
-
-  <div class="section-other-features">
-    <app-feature-shortcuts></app-feature-shortcuts>
-  </div>
+  }
 </div>
