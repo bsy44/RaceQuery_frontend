@@ -10,7 +10,6 @@ import { provideHttpClient, withFetch, withInterceptors } from "@angular/common/
 import { staticApiInterceptor } from './core/interceptors/static-api.interceptor';
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
-import {provideClientHydration, withEventReplay, withHttpTransferCacheOptions} from '@angular/platform-browser';
 
 
 registerLocaleData(localeFr);
@@ -29,11 +28,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptors([staticApiInterceptor])),
     {
       provide: LOCALE_ID, useValue: 'fr'
-    }, provideClientHydration(
-      withEventReplay(),
-      withHttpTransferCacheOptions({
-        includePostRequests: false
-      })
-    )
+    }
   ]
 };

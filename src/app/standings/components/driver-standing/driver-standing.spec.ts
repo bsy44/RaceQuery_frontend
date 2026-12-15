@@ -1,12 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 
 import { DriverStanding } from './driver-standing';
 
-describe('Drivers', () => {
-  let component: DriverStanding;
+describe('DriverStanding', () => {
   let fixture: ComponentFixture<DriverStanding>;
 
   beforeEach(async () => {
@@ -17,11 +16,13 @@ describe('Drivers', () => {
     .compileComponents();
 
     fixture = TestBed.createComponent(DriverStanding);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('propose de réessayer quand le classement ne se charge pas', () => {
+    TestBed.inject(HttpTestingController).match(() => true)
+      .forEach(req => req.flush('', { status: 404, statusText: 'Not Found' }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.status button')).not.toBeNull();
   });
 });

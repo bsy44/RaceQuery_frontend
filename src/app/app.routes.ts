@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { Routes } from '@angular/router';
 import { Dashboard } from './home/components/dashboard/dashboard';
 import { DriverStanding } from './standings/components/driver-standing/driver-standing';
 import { TeamStanding } from './standings/components/team-standing/teamStanding';
@@ -33,9 +32,3 @@ export const routes: Routes = [
   {path: '', redirectTo:'home', pathMatch: 'full' },
   {path: '**', component: Error }
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
-})
-export class AppRoutingModule {}

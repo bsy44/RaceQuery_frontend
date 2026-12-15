@@ -9,7 +9,7 @@ import { RaceSummary } from '../race-summary/race-summary';
 import { RaceStints } from '../race-stints/race-stints';
 import { RaceLaps } from '../race-laps/race-laps';
 import { TrackDominanceMap } from '../track-dominance/track-dominance';
-import { of } from 'rxjs';
+import { of, switchMap } from 'rxjs';
 import { parseUtc, slugify } from '../../utils/race-utils';
 import {NAME_TO_ISO} from '../../../shared/nationalities';
 
@@ -38,6 +38,7 @@ export class RaceResult implements OnInit {
   race!: RaceModel;
   raceList: any[] = [];
   isLoading = false;
+  hasError = false;
   tab: 'results' | 'laps' | 'stints' | 'dominance' = 'results';
 
   sessionCode: string = 'FP1';
@@ -62,25 +63,33 @@ export class RaceResult implements OnInit {
   ngOnInit() {
     const nav = this.router.lastSuccessfulNavigation;
     this.season = +this.route.snapshot.paramMap.get('season')!;
-
-    // Ouverte depuis un lien ou rechargée, la page n'a pas la manche : on la retrouve d'après l'URL
-    const round = nav?.extras?.state?.['round'];
-    (round ? of(round) : this.raceService.getRound(this.season, this.route.snapshot.paramMap.get('gpName')!))
-      .subscribe(found => {
-        if (found) {
-          this.round = found;
-          this.loadRaceData();
-        }
-      });
+    this.round = nav?.extras?.state?.['round'];
+    this.loadRaceData();
   }
 
   loadRaceData() {
-    this.raceService.getRace(this.season, this.round).subscribe(event => {
-      this.race = event;
-      this.sessions = event.sessions.map((s: any) => this.getFrenchSessionName(s.name));
-      this.sessionCode = this.determineLastCompletedSession();
-      this.getSessionResult();
-    });
+    this.hasError = false;
+    // Ouverte depuis un lien ou rechargée, la page n'a pas la manche : on la retrouve d'après l'URL
+    (this.round ? of(this.round) : this.raceService.getRound(this.season, this.route.snapshot.paramMap.get('gpName')!))
+      .pipe(switchMap(round => {
+        if (!round) throw new Error('Grand Prix inconnu');
+        this.round = round;
+        return this.raceService.getRace(this.season, round);
+      }))
+      .subscribe({
+        next: event => {
+          this.race = event;
+          this.sessions = event.sessions.map((s: any) => this.getFrenchSessionName(s.name));
+          this.sessionCode = this.determineLastCompletedSession();
+          this.getSessionResult();
+        },
+        error: () => this.hasError = true
+      });
+  }
+
+  /** Sans la course, tout est à recharger ; sinon seulement la session. */
+  retry() {
+    this.race ? this.getSessionResult() : this.loadRaceData();
   }
 
   private determineLastCompletedSession(): string {
@@ -124,6 +133,7 @@ export class RaceResult implements OnInit {
     if (!this.sessionCode) return;
     const session = this.sessionCode.trim().toUpperCase();
     this.isLoading = true;
+    this.hasError = false;
 
     this.raceService.getSessionResults(this.season, this.round, session)
       .subscribe({
@@ -134,7 +144,11 @@ export class RaceResult implements OnInit {
           this.raceList = response.results || [];
           this.isLoading = false;
         },
-        error: (err) => {
+        error: () => {
+          // Rien de la session précédente ne doit rester affiché
+          this.winner = this.pole = this.fastestLap = null;
+          this.raceList = [];
+          this.hasError = true;
           this.isLoading = false;
         }
       });

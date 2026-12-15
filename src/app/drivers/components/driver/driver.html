@@ -8,15 +8,22 @@
 </app-page-header>
 
 <div class="container">
-  @defer (when drivers.length > 0) {
-    @for (driver of drivers; track driver.driverId) {
-      <a [routerLink]="['/pilotes', selectedYear, driver.driverId]" class="link">
-        <app-driver-card [driver]="driver" [season]="selectedYear"></app-driver-card>
-      </a>
-    }
-  } @placeholder {
-    @for (i of skeletonItems; track $index) {
-      <app-loading></app-loading>
+  @if (hasError) {
+    <div class="status">
+      <p>Impossible de charger les pilotes de la saison {{ selectedYear }}.</p>
+      <button type="button" (click)="load()">Réessayer</button>
+    </div>
+  } @else {
+    @defer (when drivers.length > 0) {
+      @for (driver of drivers; track driver.driverId) {
+        <a [routerLink]="['/pilotes', selectedYear, driver.driverId]" class="link">
+          <app-driver-card [driver]="driver" [season]="selectedYear"></app-driver-card>
+        </a>
+      }
+    } @placeholder {
+      @for (i of skeletonItems; track $index) {
+        <app-loading></app-loading>
+      }
     }
   }
 </div>

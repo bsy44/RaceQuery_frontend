@@ -1,10 +1,11 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { TeamModel } from '../models/team.model';
 import {delay, Observable, of, tap} from 'rxjs';
 import { TeamDetailModel } from '../models/teamDetail.model';
 import {environment} from '../../../environments/environment';
-import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
+import { SEASONS } from '../../shared/seasons';
+import { SeasonService } from '../../shared/services/season.service';
 import { TeamEvolutionModel } from '../../drivers/models/championshipEvolution.model';
 
 @Injectable({
@@ -16,7 +17,11 @@ export class TeamService {
   private evolutionCache = new Map<number, TeamEvolutionModel>();
 
   readonly years = SEASONS;
-  selectedYear = LATEST_SEASON;
+  private readonly season = inject(SeasonService);
+
+  get selectedYear(): number {
+    return this.season.selectedYear;
+  }
 
 
   constructor(private http: HttpClient) {}
@@ -53,6 +58,6 @@ export class TeamService {
   }
 
   setYear(year: number){
-    this.selectedYear = year;
+    this.season.selectedYear = year;
   }
 }

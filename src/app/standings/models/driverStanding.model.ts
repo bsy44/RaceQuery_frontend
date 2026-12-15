@@ -1,5 +1,5 @@
 export interface DriverStandingsModel {
-  driverId: string;
+  driver_id: string;
   fullName: string;
   family_name: string;
   nationality: string;

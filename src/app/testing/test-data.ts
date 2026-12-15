@@ -37,7 +37,7 @@ export const RACE: RaceModel = {
 };
 
 export const DRIVER_STANDING: DriverStandingsModel = {
-  driverId: 'leclerc',
+  driver_id: 'leclerc',
   fullName: 'Charles Leclerc',
   family_name: 'Leclerc',
   nationality: 'Monegasque',

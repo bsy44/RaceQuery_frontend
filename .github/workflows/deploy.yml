@@ -12,14 +12,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Install and Build
-        run: |
-          npm install
-          npm run build
+      # npm ci installe exactement le package-lock.json
+      - name: Install
+        run: npm ci
 
-      # Avec le SSR, Angular génère index.csr.html, mais Hostinger (statique) attend index.html
-      - name: Create index.html
-        run: cp dist/race-query/browser/index.csr.html dist/race-query/browser/index.html
+      # Un test cassé bloque la mise en ligne
+      - name: Test
+        run: npx ng test --watch=false --browsers=ChromeHeadless
+
+      - name: Build
+        run: npm run build
 
       - name: Deploy to Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4

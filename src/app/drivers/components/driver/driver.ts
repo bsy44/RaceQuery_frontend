@@ -29,6 +29,7 @@ export class Driver implements OnInit {
 
   drivers: DriverModel[] = [];
   isLoading = true;
+  hasError = false;
   skeletonItems = Array(20).fill(0);
 
   ngOnInit(): void {
@@ -41,6 +42,7 @@ export class Driver implements OnInit {
 
   load(){
     this.isLoading = true;
+    this.hasError = false;
 
     this.driverService.getAllDrivers().subscribe({
       next: (data) => {
@@ -48,6 +50,7 @@ export class Driver implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        this.hasError = true;
         this.isLoading = false;
       }
     });

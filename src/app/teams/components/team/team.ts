@@ -29,6 +29,7 @@ export class Team implements OnInit {
 
   teamList: TeamModel[] = [];
   isLoading = true;
+  hasError = false;
 
   ngOnInit() {
     this.seoService.updateMeta(
@@ -40,6 +41,7 @@ export class Team implements OnInit {
 
   load() {
     this.isLoading = true;
+    this.hasError = false;
 
     this.teamService.listTeams().subscribe({
       next: (result) => {
@@ -47,6 +49,7 @@ export class Team implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        this.hasError = true;
         this.isLoading = false;
       }
     });

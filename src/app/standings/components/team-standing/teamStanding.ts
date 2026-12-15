@@ -27,6 +27,7 @@ export class TeamStanding implements OnInit {
   columns = ['Pos.', 'Écurie', 'Points', 'Évo.'];
 
   isLoading = true;
+  hasError = false;
 
   ngOnInit() {
     this.updateSeo();
@@ -35,12 +36,14 @@ export class TeamStanding implements OnInit {
 
   load(){
     this.isLoading = true;
+    this.hasError = false;
     this.standingService.getTeamStandings().subscribe({
       next: (data) => {
         this.teamList = data;
         this.isLoading = false;
       },
       error: () => {
+        this.hasError = true;
         this.isLoading = false;
       }
     });

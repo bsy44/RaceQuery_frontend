@@ -34,6 +34,7 @@ export class Race implements OnInit {
 
   raceList: RaceModel[] = [];
   isLoading = true;
+  hasError = false;
 
   ngOnInit() {
     this.updateSeo();
@@ -42,6 +43,7 @@ export class Race implements OnInit {
 
   load() {
     this.isLoading = true;
+    this.hasError = false;
 
     this.raceService.getAll().subscribe({
       next: (result) => {
@@ -49,6 +51,7 @@ export class Race implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        this.hasError = true;
         this.isLoading = false;
       }
     });

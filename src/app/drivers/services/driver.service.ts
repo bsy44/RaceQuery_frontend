@@ -1,10 +1,11 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DriverModel } from '../models/driver.model';
 import { catchError, delay, forkJoin, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { DriverStats } from '../models/driverStats.model';
 import { environment } from '../../../environments/environment';
-import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
+import { SEASONS } from '../../shared/seasons';
+import { SeasonService } from '../../shared/services/season.service';
 import { SeasonResult } from '../models/season-result.model';
 import { QualifyingResult } from '../models/qualifying-result.model';
 import {ChampionshipEvolutionModel} from '../models/championshipEvolution.model';
@@ -14,7 +15,11 @@ import {ChampionshipEvolutionModel} from '../models/championshipEvolution.model'
 })
 export class DriverService {
   private API_URL = environment.API_URL
-  selectedYear = LATEST_SEASON;
+  private readonly season = inject(SeasonService);
+
+  get selectedYear(): number {
+    return this.season.selectedYear;
+  }
 
   readonly years = SEASONS;
   private cache = new Map<number, DriverModel[]>();
@@ -85,6 +90,6 @@ export class DriverService {
   }
 
   setYear(year: number){
-    this.selectedYear = year;
+    this.season.selectedYear = year;
   }
 }

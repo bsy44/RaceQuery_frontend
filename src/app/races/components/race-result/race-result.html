@@ -61,6 +61,11 @@
       <div class="loading-wrapper">
         <div class="spinner"></div>
       </div>
+    } @else if (hasError) {
+      <div class="status">
+        <p>Résultats indisponibles pour cette session.</p>
+        <button type="button" (click)="retry()">Réessayer</button>
+      </div>
     } @else if (tab === 'stints' && hasStints) {
       <app-race-stints [results]="raceList"></app-race-stints>
     } @else if (tab === 'laps' && hasLaps) {

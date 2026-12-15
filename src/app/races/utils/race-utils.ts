@@ -19,18 +19,19 @@ export function formatDateRange(
 
   if (!startStr || !endStr) return '—';
 
-  const start = new Date(startStr.replace(' ', 'T'));
-  const end = new Date(endStr.replace(' ', 'T'));
+  // Jour du circuit tel qu'écrit par l'API : le convertir au fuseau du visiteur décalerait Las Vegas d'un jour
+  const [start, end] = [startStr, endStr].map(date => new Date(date.slice(0, 10) + 'T00:00:00Z'));
 
   if (isNaN(start.getTime()) || isNaN(end.getTime())) return '—';
 
-  const startDay = start.getDate().toString().padStart(2, '0');
-  const endDay = end.getDate().toString().padStart(2, '0');
-  const month = end.toLocaleDateString('fr-FR', { month: 'short' })
+  const day = (date: Date) => date.getUTCDate().toString().padStart(2, '0');
+  const month = (date: Date) => date.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' })
     .replace('.', '')
     .toUpperCase();
 
-  return `${startDay} - ${endDay} ${month}`;
+  return month(start) === month(end)
+    ? `${day(start)} - ${day(end)} ${month(end)}`
+    : `${day(start)} ${month(start)} - ${day(end)} ${month(end)}`;
 }
 
 

@@ -27,6 +27,7 @@ export class DriverStanding implements OnInit {
   columns = ['Pos.', 'Pilote', 'Écurie', 'Points', 'Évo.'];
 
   isLoading = true;
+  hasError = false;
 
   ngOnInit() {
     this.updateSeo();
@@ -35,6 +36,7 @@ export class DriverStanding implements OnInit {
 
   load(){
     this.isLoading = true;
+    this.hasError = false;
 
     this.standingService.getDriverStandings().subscribe({
       next: (data) => {
@@ -42,6 +44,7 @@ export class DriverStanding implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        this.hasError = true;
         this.isLoading = false;
       }
     });

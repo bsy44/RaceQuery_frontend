@@ -293,23 +293,6 @@ a:focus-visible {
   height: 380px;
 }
 
-.status {
-  padding: 100px 20px;
-  text-align: center;
-  color: #a0a0a0;
-}
-
-.status button {
-  padding: 12px 20px;
-  background-color: #FF1E1E;
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 @media (max-width: 1250px) {
   .portrait {
     right: 0;

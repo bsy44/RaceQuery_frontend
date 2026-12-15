@@ -13,6 +13,12 @@
       <app-loading style="height: 260px;"></app-loading>
     }
   }
+  @else if (hasError) {
+    <div class="status">
+      <p>Impossible de charger les écuries de la saison {{ selectedYear }}.</p>
+      <button type="button" (click)="load()">Réessayer</button>
+    </div>
+  }
   @else {
     @for (team of teamList; track team.constructorId){
       <a routerLink='{{ selectedYear }}/{{ team.constructorId }}' class="link">

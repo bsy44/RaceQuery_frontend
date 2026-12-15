@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
+import { SEASONS } from '../../shared/seasons';
+import { SeasonService } from '../../shared/services/season.service';
 import { RaceModel } from '../models/race.model';
 import { delay, map, Observable, of, tap } from 'rxjs';
 import { formatDateRange, parseUtc, slugify } from '../utils/race-utils';
@@ -16,7 +17,11 @@ export class RaceService {
   private sessionCache = new Map<string, RaceResultModel>();
 
   readonly years = SEASONS;
-  selectedYear = LATEST_SEASON;
+  private readonly season = inject(SeasonService);
+
+  get selectedYear(): number {
+    return this.season.selectedYear;
+  }
 
   constructor(private http: HttpClient) {}
 
@@ -61,7 +66,7 @@ export class RaceService {
   }
 
   setYear(year: number){
-    this.selectedYear = year;
+    this.season.selectedYear = year;
   }
 
   private mapToRaceModel(race: RawRace): RaceModel {

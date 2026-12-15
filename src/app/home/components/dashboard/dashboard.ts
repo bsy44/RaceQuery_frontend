@@ -140,10 +140,8 @@ export class Dashboard implements OnInit {
   }
 
   load(year: number) {
-    // Les pages ouvertes depuis l'accueil (évolution, face à face) reprennent son année
+    // Année partagée (SeasonService) : les autres pages reprennent celle de l'accueil
     this.standingsService.setYear(year);
-    this.raceService.setYear(year);
-    this.driverService.setYear(year);
     this.data.set(null);
     this.hasError.set(false);
 
@@ -160,16 +158,14 @@ export class Dashboard implements OnInit {
   }
 }
 
-function toDriver(standing: object): Driver {
-  // L'API renvoie driver_id, et non driverId comme l'annonce DriverStandingsModel
-  const s = standing as Record<string, string>;
+function toDriver(s: DriverStandingsModel): Driver {
   return {
-    id: s['driver_id'],
-    firstName: s['fullName'].replace(s['family_name'], '').trim(),
-    lastName: s['family_name'],
-    team: s['team'],
-    color: getDriverColor(s['constructorId'], 0),
-    points: Number(s['points'])
+    id: s.driver_id,
+    firstName: s.fullName.replace(s.family_name, '').trim(),
+    lastName: s.family_name,
+    team: s.team,
+    color: getDriverColor(s.constructorId, 0),
+    points: Number(s.points)
   };
 }
 

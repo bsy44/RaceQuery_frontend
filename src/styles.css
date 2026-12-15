@@ -4,3 +4,22 @@ body{
   color: #E6E6E6;
   font-family: "Orbitron", sans-serif;
 }
+
+/* Message d'erreur de chargement avec bouton « Réessayer », commun à toutes les pages */
+.status {
+  grid-column: 1 / -1;
+  padding: 100px 20px;
+  text-align: center;
+  color: #a0a0a0;
+}
+
+.status button {
+  padding: 12px 20px;
+  background-color: #FF1E1E;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

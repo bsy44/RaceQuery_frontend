@@ -13,6 +13,13 @@
     }
   }
 
+  @else if (hasError) {
+    <div class="status">
+      <p>Impossible de charger le calendrier de la saison {{ selectedYear }}.</p>
+      <button type="button" (click)="load()">Réessayer</button>
+    </div>
+  }
+
   @else {
     @for (race of raceList; track race.gpName){
       <a [routerLink]="race.isFinished

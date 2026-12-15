@@ -7,10 +7,17 @@
 </app-page-header>
 
 <div class="standing-container">
-  <app-table-standing
-    [columns]="columns"
-    [data]="teamList"
-    [tableType]="'teams'"
-    [isLoading]="isLoading">
-  </app-table-standing>
+  @if (hasError) {
+    <div class="status">
+      <p>Impossible de charger le classement de la saison {{ selectedYear }}.</p>
+      <button type="button" (click)="load()">Réessayer</button>
+    </div>
+  } @else {
+    <app-table-standing
+      [columns]="columns"
+      [data]="teamList"
+      [tableType]="'teams'"
+      [isLoading]="isLoading">
+    </app-table-standing>
+  }
 </div>

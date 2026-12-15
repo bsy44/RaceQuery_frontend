@@ -1,6 +1,6 @@
 # RaceQuery — frontend
 
-Site de statistiques F1 en Angular 20 (composants standalone, signals, SSR). L'API est le dépôt `RaceQuery` (Flask), voir `C:/Users/Boubacar/PycharmProjects/RaceQuery`.
+Site de statistiques F1 en Angular 20 (composants standalone, signals), site statique sans SSR. L'API est le dépôt `RaceQuery` (Flask), voir `C:/Users/Boubacar/PycharmProjects/RaceQuery`.
 
 ## Commandes
 - `npx ng test --watch=false --browsers=ChromeHeadless` : tests Karma/Jasmine (fichiers `*.spec.ts` à côté du code)
@@ -10,8 +10,8 @@ Site de statistiques F1 en Angular 20 (composants standalone, signals, SSR). L'A
 
 ## Pièges connus
 - En production, l'API n'est pas un serveur : ce sont des fichiers JSON exportés par le back dans `racequery.fr/api/` ; `staticApiInterceptor` ajoute `.json` aux requêtes (`environment.staticApi`). Une nouvelle route du back doit être ajoutée à son export (`src/scripts/export_static_api.py`).
-- Les pages programme (`races/:season/:gp/details`) et résultats ne se chargent qu'en arrivant depuis le calendrier (`round` passé dans l'état de navigation) : ouvertes directement par URL, elles restent vides.
-- Graphiques : ECharts via `ngx-echarts`, rendu uniquement côté navigateur (`afterNextRender`), jamais côté serveur.
+- Nouvelle saison : passer `LATEST_SEASON` (`src/app/shared/seasons.ts`) à l'année suivante une fois que le back l'a exportée, sinon toutes les pages sont vides.
+- Graphiques : ECharts via `ngx-echarts`.
 - Couleurs des pilotes dans les graphiques : `getDriverColor` (`src/app/shared/team-colors.ts`).
 
 ## Style des pages

@@ -34,9 +34,7 @@ export class TeamDetail implements OnInit {
     this.year = this.route.snapshot.params['season'];
     this.idTeam = this.route.snapshot.params['teamId'];
 
-    if (typeof window !== 'undefined') {
-      this.load();
-    }
+    this.load();
   }
 
   load(){

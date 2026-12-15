@@ -1,6 +1,7 @@
-import  { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
+import { SEASONS } from '../../shared/seasons';
+import { SeasonService } from '../../shared/services/season.service';
 import { HttpClient } from '@angular/common/http';
 import { DriverStandingsModel } from '../models/driverStanding.model';
 import { delay, Observable, of, tap } from 'rxjs';
@@ -15,7 +16,11 @@ export class StandingsService {
   private teamCache = new Map<number, TeamStandingModel[]>();
 
   readonly years = SEASONS;
-  selectedYear = LATEST_SEASON;
+  private readonly season = inject(SeasonService);
+
+  get selectedYear(): number {
+    return this.season.selectedYear;
+  }
 
 
   constructor(private http: HttpClient) {}
@@ -47,6 +52,6 @@ export class StandingsService {
   }
 
   setYear(year: number){
-    this.selectedYear = year;
+    this.season.selectedYear = year;
   }
 }
