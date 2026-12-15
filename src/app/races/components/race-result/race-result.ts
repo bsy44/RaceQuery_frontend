@@ -8,6 +8,7 @@ import { RaceModel } from '../../models/race.model';
 import { RaceSummary } from '../race-summary/race-summary';
 import { RaceStints } from '../race-stints/race-stints';
 import { RaceLaps } from '../race-laps/race-laps';
+import { TrackDominanceMap } from '../track-dominance/track-dominance';
 import { slugify } from '../../utils/race-utils';
 import {NAME_TO_ISO} from '../../../shared/nationalities';
 
@@ -20,6 +21,7 @@ import {NAME_TO_ISO} from '../../../shared/nationalities';
     RaceSummary,
     RaceStints,
     RaceLaps,
+    TrackDominanceMap,
     GoBackButton,
     RouterLink
   ],
@@ -35,7 +37,7 @@ export class RaceResult implements OnInit {
   race!: RaceModel;
   raceList: any[] = [];
   isLoading = false;
-  tab: 'results' | 'laps' | 'stints' = 'results';
+  tab: 'results' | 'laps' | 'stints' | 'dominance' = 'results';
 
   sessionCode: string = 'FP1';
   sessions: string[] = [];

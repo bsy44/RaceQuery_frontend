@@ -1,0 +1,183 @@
+.dominance-card {
+  border-radius: 8px;
+  background-color: #15151e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.dominance-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  background-color: #1c1f2e;
+  border-bottom: 3px solid #FF1E1E;
+}
+
+.dominance-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pickers {
+  display: flex;
+  gap: 8px;
+}
+
+.pickers select {
+  padding: 8px 14px;
+  border: 1px solid var(--c);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--c) 15%, #11141b);
+  color: #fff;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Liste stylable (Chrome 135+) ; ailleurs, la liste native du système */
+.pickers select,
+.pickers ::picker(select) {
+  appearance: base-select;
+}
+
+.pickers select::picker-icon {
+  color: var(--c);
+}
+
+.pickers ::picker(select) {
+  max-height: 300px;
+  margin-top: 6px;
+  padding: 4px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background-color: #111215;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  scrollbar-width: thin;
+  scrollbar-color: #FF1E1E #1c1f2e;
+}
+
+.pickers option {
+  padding: 8px 18px;
+  color: #c0c0c0;
+}
+
+.pickers option::checkmark {
+  display: none;
+}
+
+.pickers option:hover,
+.pickers option:focus-visible {
+  background-color: rgba(255, 30, 30, 0.2);
+  color: #fff;
+}
+
+.pickers option:checked {
+  color: #FF1E1E;
+}
+
+.pickers option:disabled {
+  color: #4a4d57;
+}
+
+.pickers select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 60px;
+  margin: 0;
+  padding: 15px;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.legend .swatch {
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+  background-color: var(--c);
+}
+
+.legend .time,
+.legend .gap {
+  font-family: 'Roboto Mono', monospace;
+}
+
+.legend .time {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.legend .gap,
+.legend .share {
+  color: #8d9096;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  padding: 0 15px 20px;
+  box-sizing: border-box;
+}
+
+.map polyline {
+  fill: none;
+  stroke-width: 7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map .outline {
+  stroke: #3f4351;
+  stroke-width: 13px;
+}
+
+.map .start {
+  stroke: #fff;
+  stroke-width: 14px;
+}
+
+.note {
+  margin: 0;
+  padding: 15px;
+  font-size: 0.95rem;
+  color: #8d9096;
+}
+
+.loading-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #3f4351;
+  border-top-color: #FF1E1E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
