@@ -1,7 +1,7 @@
 .container {
   max-width: 1600px;
   margin: 0 auto;
-  padding-bottom: 50px;
+  padding: 22px 20px 50px; /* Mêmes marges que les autres pages */
 }
 
 .page-header {
@@ -30,7 +30,7 @@
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  font-size: 2.5rem;
+  font-size: 3.5rem;
   border-radius: 50%;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   flex-shrink: 0;
@@ -68,7 +68,7 @@
 }
 
 .sessions-timeline {
-  padding: 25px;
+  padding: 25px 0;
 }
 
 .section-title {
@@ -96,7 +96,7 @@
 
 @media (max-width: 1024px) {
   .container {
-    padding: 15px 15px 50px;
+    padding: 22px 20px 50px;
   }
 
   .page-title {
@@ -106,6 +106,10 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding-top: 26px;
+  }
+
   .page-header {
     align-items: flex-start;
     padding: 15px 0;
@@ -120,8 +124,8 @@
   }
 
   .flag-round {
-    font-size: 2.5rem;
-    top: 15px;
+    font-size: 3rem;
+    top: 10px;
     transform: none;
   }
 
@@ -147,6 +151,6 @@
 @media (max-width: 400px) {
   .page-title {
     font-size: 1.4rem;
-    padding-right: 45px;
+    padding-right: 55px;
   }
 }
