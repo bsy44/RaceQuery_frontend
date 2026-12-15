@@ -16,4 +16,11 @@ interface RaceResultModel {
   teamColor?: string;
   time?: string;
   tyre: string;
+  stints?: Stint[];
+}
+
+interface Stint {
+  compound: string;
+  start: number;
+  end: number;
 }

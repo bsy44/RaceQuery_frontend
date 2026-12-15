@@ -43,10 +43,18 @@
   </div>
 
   <div class="result-area">
+    @if (hasStints && !isLoading) {
+      <div class="tabs" role="tablist" aria-label="Vue de la session">
+        <button role="tab" type="button" [class.on]="!showStints" [attr.aria-selected]="!showStints" (click)="showStints = false">Classement</button>
+        <button role="tab" type="button" [class.on]="showStints" [attr.aria-selected]="showStints" (click)="showStints = true">Stratégie</button>
+      </div>
+    }
     @if (isLoading) {
       <div class="loading-wrapper">
         <div class="spinner"></div>
       </div>
+    } @else if (showStints && hasStints) {
+      <app-race-stints [results]="raceList"></app-race-stints>
     } @else {
       <app-session-result-table
         [sessionCode]="sessionCode"
