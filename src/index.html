@@ -16,9 +16,62 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css"/>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Orbitron:wght@400..900&family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://racequery.fr/">
+    <link rel="alternate" type="text/markdown" href="/index.md">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://racequery.fr/#organization",
+          "name": "RaceQuery",
+          "url": "https://racequery.fr/",
+          "logo": "https://racequery.fr/logos/RaceQuery_logo_v2.png",
+          "description": "Site non officiel de statistiques de Formule 1 : classements, calendrier, résultats et télémétrie depuis 2022.",
+          "founder": { "@type": "Person", "name": "Boubacar Sy", "sameAs": ["https://github.com/bsy44"] },
+          "sameAs": ["https://github.com/bsy44"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://racequery.fr/#website",
+          "url": "https://racequery.fr/",
+          "name": "RaceQuery",
+          "inLanguage": "fr",
+          "publisher": { "@id": "https://racequery.fr/#organization" }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://racequery.fr/#app",
+          "name": "RaceQuery",
+          "url": "https://racequery.fr/",
+          "applicationCategory": "SportsApplication",
+          "operatingSystem": "Web",
+          "inLanguage": "fr",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+          "description": "Classements pilotes et constructeurs, calendrier, résultats des séances, tours, relais de pneus et télémétrie des saisons de Formule 1.",
+          "publisher": { "@id": "https://racequery.fr/#organization" }
+        }
+      ]
+    }
+    </script>
   </head>
 
   <body>
-    <app-root></app-root>
+    <app-root>
+      <!-- Remplacé par l'application au démarrage : lu par les robots qui n'exécutent pas le JavaScript -->
+      <h1>RaceQuery — statistiques de Formule 1</h1>
+      <p>Classements, calendrier, résultats et télémétrie des saisons de Formule 1 depuis 2022.</p>
+      <nav>
+        <a href="/driver/standings">Classement pilotes</a> ·
+        <a href="/team/standings">Classement constructeurs</a> ·
+        <a href="/pilotes">Pilotes</a> ·
+        <a href="/teams">Écuries</a> ·
+        <a href="/races">Calendrier</a> ·
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="https://github.com/bsy44">GitHub</a>
+      </nav>
+    </app-root>
   </body>
 </html>

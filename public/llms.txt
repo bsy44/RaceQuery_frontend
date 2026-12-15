@@ -1,0 +1,29 @@
+# RaceQuery
+
+> Statistiques des saisons de Formule 1 depuis 2022 : classements pilotes et constructeurs, calendrier, résultats des séances, tours, relais de pneus et télémétrie. Site non officiel, non associé au Formula One group.
+
+Les données sont aussi lisibles en JSON : `https://racequery.fr/api/<route>.json` (ex. `/api/races/2026.json`, `/api/drivers/2026/standings.json`).
+
+## Pages
+
+- [Accueil (Markdown)](https://racequery.fr/index.md): présentation du site et liste des pages
+- [Accueil](https://racequery.fr/): prochaine course, podiums des classements et analyses de la saison
+- [Classement pilotes](https://racequery.fr/driver/standings): points et positions des pilotes par saison
+- [Classement constructeurs](https://racequery.fr/team/standings): points et positions des écuries par saison
+- [Pilotes](https://racequery.fr/pilotes): fiches des pilotes de la saison
+- [Face à face](https://racequery.fr/pilotes/face-to-face): comparaison de deux pilotes
+- [Écuries](https://racequery.fr/teams): fiches des écuries de la saison
+- [Calendrier et résultats](https://racequery.fr/races): Grands Prix, séances et résultats
+- [Évolution du championnat](https://racequery.fr/standings/evolution): points cumulés course après course
+
+## Données JSON
+
+- [Calendrier 2026](https://racequery.fr/api/races/2026.json): Grands Prix et horaires des séances (UTC et local)
+- [Classement pilotes 2026](https://racequery.fr/api/drivers/2026/standings.json)
+- [Classement constructeurs 2026](https://racequery.fr/api/teams/2026/standings.json)
+- [Pilotes 2026](https://racequery.fr/api/drivers/2026.json)
+- [Écuries 2026](https://racequery.fr/api/teams/2026.json)
+
+## Liens
+
+- [Code source (GitHub)](https://github.com/bsy44)
