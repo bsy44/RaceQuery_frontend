@@ -1,5 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
+import {of} from 'rxjs';
 import {GoBackButton} from '../../../shared/components/go-back-button/go-back-button';
 import {RaceDetailCard} from '../race-detail-card/race-detail-card';
 import {RaceService} from '../../services/race-service';
@@ -22,10 +23,17 @@ export class RaceDetail implements OnInit {
 
   ngOnInit() {
     const nav = this.router.lastSuccessfulNavigation;
-    this.round = nav?.extras?.state?.['round'] || null;
     this.season = +this.route.snapshot.paramMap.get('season')!;
 
-    this.load();
+    // Ouverte depuis un lien ou rechargée, la page n'a pas la manche : on la retrouve d'après l'URL
+    const round = nav?.extras?.state?.['round'];
+    (round ? of(round) : this.raceService.getRound(this.season, this.route.snapshot.paramMap.get('gpName')!))
+      .subscribe(found => {
+        if (found) {
+          this.round = found;
+          this.load();
+        }
+      });
   }
 
   load(){

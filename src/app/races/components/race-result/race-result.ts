@@ -9,7 +9,8 @@ import { RaceSummary } from '../race-summary/race-summary';
 import { RaceStints } from '../race-stints/race-stints';
 import { RaceLaps } from '../race-laps/race-laps';
 import { TrackDominanceMap } from '../track-dominance/track-dominance';
-import { slugify } from '../../utils/race-utils';
+import { of } from 'rxjs';
+import { parseUtc, slugify } from '../../utils/race-utils';
 import {NAME_TO_ISO} from '../../../shared/nationalities';
 
 @Component({
@@ -62,10 +63,15 @@ export class RaceResult implements OnInit {
     const nav = this.router.lastSuccessfulNavigation;
     this.season = +this.route.snapshot.paramMap.get('season')!;
 
-    if (nav?.extras?.state?.['round']) {
-      this.round = nav.extras.state['round'];
-      this.loadRaceData();
-    }
+    // Ouverte depuis un lien ou rechargée, la page n'a pas la manche : on la retrouve d'après l'URL
+    const round = nav?.extras?.state?.['round'];
+    (round ? of(round) : this.raceService.getRound(this.season, this.route.snapshot.paramMap.get('gpName')!))
+      .subscribe(found => {
+        if (found) {
+          this.round = found;
+          this.loadRaceData();
+        }
+      });
   }
 
   loadRaceData() {
@@ -83,10 +89,7 @@ export class RaceResult implements OnInit {
     let lastCompletedCode = 'FP1';
 
     for (const session of this.race.sessions) {
-      const dateStr = session.utc_date || session.local_date;
-      if (!dateStr) continue;
-      const sessionDate = new Date(dateStr);
-      if (sessionDate < now) {
+      if (session.utc_date && parseUtc(session.utc_date) < now) {
         lastCompletedCode = this.getCodeFromApiName(session.name);
       }
     }

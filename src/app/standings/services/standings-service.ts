@@ -1,5 +1,6 @@
 import  { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
 import { HttpClient } from '@angular/common/http';
 import { DriverStandingsModel } from '../models/driverStanding.model';
 import { delay, Observable, of, tap } from 'rxjs';
@@ -13,14 +14,11 @@ export class StandingsService {
   private driverCache = new Map<number, DriverStandingsModel[]>();
   private teamCache = new Map<number, TeamStandingModel[]>();
 
-  years: number [] = [];
-  selectedYear: number = new Date().getFullYear();
+  readonly years = SEASONS;
+  selectedYear = LATEST_SEASON;
 
 
-  constructor(private http: HttpClient) {
-    const currentYear = new Date().getFullYear();
-    this.years = Array.from({length: currentYear - 2022 + 1}, (_, i) => 2022 + i).reverse();
-  }
+  constructor(private http: HttpClient) {}
 
   getDriverStandings(): Observable<DriverStandingsModel[]> {
     const year = this.selectedYear;

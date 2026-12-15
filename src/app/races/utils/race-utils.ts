@@ -1,3 +1,8 @@
+/** L'API donne les heures UTC sans fuseau ("2026-11-20 00:30:00") : sans le Z, Date les lirait en heure locale. */
+export function parseUtc(utcDate: string): Date {
+  return new Date(utcDate.replace(' ', 'T') + 'Z');
+}
+
 export function formatDateRange(
   sessions: { local_date: string, name: string }[] | undefined,
   raceEndStr: string | null | undefined

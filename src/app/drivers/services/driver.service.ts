@@ -4,6 +4,7 @@ import { DriverModel } from '../models/driver.model';
 import { catchError, delay, forkJoin, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { DriverStats } from '../models/driverStats.model';
 import { environment } from '../../../environments/environment';
+import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
 import { SeasonResult } from '../models/season-result.model';
 import { QualifyingResult } from '../models/qualifying-result.model';
 import {ChampionshipEvolutionModel} from '../models/championshipEvolution.model';
@@ -13,21 +14,15 @@ import {ChampionshipEvolutionModel} from '../models/championshipEvolution.model'
 })
 export class DriverService {
   private API_URL = environment.API_URL
-  selectedYear: number = new Date().getFullYear();
+  selectedYear = LATEST_SEASON;
 
-  years: number[] = [];
+  readonly years = SEASONS;
   private cache = new Map<number, DriverModel[]>();
   private evolutionCache = new Map<number, ChampionshipEvolutionModel>();
 
   private qualifyingCache = new Map<number, QualifyingResult[][]>();
 
-  constructor(private http: HttpClient) {
-    const currentYear = new Date().getFullYear();
-    this.years = Array.from(
-      {
-        length: currentYear - 2022 + 1
-      }, (_, i) => 2022 + i).reverse();
-  }
+  constructor(private http: HttpClient) {}
 
   getAllDrivers(): Observable<DriverModel[]> {
     const year = this.selectedYear;

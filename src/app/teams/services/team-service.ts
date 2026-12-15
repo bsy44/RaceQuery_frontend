@@ -4,6 +4,7 @@ import { TeamModel } from '../models/team.model';
 import {delay, Observable, of, tap} from 'rxjs';
 import { TeamDetailModel } from '../models/teamDetail.model';
 import {environment} from '../../../environments/environment';
+import { LATEST_SEASON, SEASONS } from '../../shared/seasons';
 import { TeamEvolutionModel } from '../../drivers/models/championshipEvolution.model';
 
 @Injectable({
@@ -14,16 +15,11 @@ export class TeamService {
   private cache = new Map<number, TeamModel[]>();
   private evolutionCache = new Map<number, TeamEvolutionModel>();
 
-  years: number[] = [];
-  selectedYear: number = new Date().getFullYear();
+  readonly years = SEASONS;
+  selectedYear = LATEST_SEASON;
 
 
-  constructor(private http: HttpClient) {
-    const currentYear = new Date().getFullYear();
-    this.years = Array.from({
-      length: currentYear - 2022 + 1
-    }, (_, i) => 2022 + i).reverse();
-  }
+  constructor(private http: HttpClient) {}
 
   listTeams(): Observable<TeamModel[]> {
     const year = this.selectedYear;

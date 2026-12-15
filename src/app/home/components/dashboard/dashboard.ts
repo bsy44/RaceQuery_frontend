@@ -7,7 +7,7 @@ import { ChampionshipEvolutionModel } from '../../../drivers/models/championship
 import { DriverService } from '../../../drivers/services/driver.service';
 import { RaceModel } from '../../../races/models/race.model';
 import { RaceService } from '../../../races/services/race-service';
-import { slugify } from '../../../races/utils/race-utils';
+import { parseUtc, slugify } from '../../../races/utils/race-utils';
 import { Loading } from '../../../shared/components/loading/loading';
 import { SelectorYears } from '../../../shared/components/selector-years/selector-years';
 import { ImgFallbackDirective } from '../../../shared/directives/img-fallback.directive';
@@ -175,7 +175,7 @@ function toDriver(standing: object): Driver {
 
 function raceDate(race: RaceModel): Date | null {
   const session = race.sessions.find(s => s.name === 'Race');
-  return session ? new Date(session.utc_date.replace(' ', 'T') + 'Z') : null;
+  return session ? parseUtc(session.utc_date) : null;
 }
 
 function hasBeenRun(race: RaceModel): boolean {
