@@ -153,6 +153,11 @@ export class RaceResult implements OnInit {
     return this.raceList.some(r => r.lap_times?.length);
   }
 
+  /** La télémétrie (OpenF1) n'existe qu'à partir de 2023. */
+  get hasDominance(): boolean {
+    return this.sessionCode === 'Q' && this.season >= 2023;
+  }
+
   getSeason(): number {
     return this.raceService.selectedYear;
   }
