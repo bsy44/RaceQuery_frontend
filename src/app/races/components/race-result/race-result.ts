@@ -10,7 +10,7 @@ import { RaceStints } from '../race-stints/race-stints';
 import { RaceLaps } from '../race-laps/race-laps';
 import { TrackDominanceMap } from '../track-dominance/track-dominance';
 import { of, switchMap } from 'rxjs';
-import { parseUtc, slugify } from '../../utils/race-utils';
+import { parseUtc, SessionInfo, sessionInfo, slugify } from '../../utils/race-utils';
 import {NAME_TO_ISO} from '../../../shared/nationalities';
 
 @Component({
@@ -42,21 +42,11 @@ export class RaceResult implements OnInit {
   tab: 'results' | 'laps' | 'stints' | 'dominance' = 'results';
 
   sessionCode: string = 'FP1';
-  sessions: string[] = [];
+  sessions: SessionInfo[] = [];
 
   winner!: any;
   pole!: any;
   fastestLap!: any;
-
-  sessionMapping: { [key: string]: string } = {
-    'Essais libres 1': 'FP1',
-    'Essais libres 2': 'FP2',
-    'Essais libres 3': 'FP3',
-    'Qualification': 'Q',
-    'Qualification sprint': 'SQ',
-    'Course sprint': 'S',
-    'Course': 'R'
-  };
 
   constructor(private route: ActivatedRoute, private router: Router) {}
 
@@ -79,7 +69,7 @@ export class RaceResult implements OnInit {
       .subscribe({
         next: event => {
           this.race = event;
-          this.sessions = event.sessions.map((s: any) => this.getFrenchSessionName(s.name));
+          this.sessions = event.sessions.map(s => sessionInfo(s.name));
           this.sessionCode = this.determineLastCompletedSession();
           this.getSessionResult();
         },
@@ -99,34 +89,10 @@ export class RaceResult implements OnInit {
 
     for (const session of this.race.sessions) {
       if (session.utc_date && parseUtc(session.utc_date) < now) {
-        lastCompletedCode = this.getCodeFromApiName(session.name);
+        lastCompletedCode = sessionInfo(session.name).code;
       }
     }
     return lastCompletedCode;
-  }
-
-  private getFrenchSessionName(apiName: string): string {
-    const name = apiName.toLowerCase();
-    if (name.includes('practice 1')) return 'Essais libres 1';
-    if (name.includes('practice 2')) return 'Essais libres 2';
-    if (name.includes('practice 3')) return 'Essais libres 3';
-    if (name.includes('sprint qualifying') || name.includes('sprint shootout')) return 'Qualification sprint';
-    if (name.includes('qualifying')) return 'Qualification';
-    if (name.includes('sprint')) return 'Course sprint';
-    if (name.includes('race')) return 'Course';
-    return apiName;
-  }
-
-  private getCodeFromApiName(apiName: string): string {
-    const map: { [key: string]: string } = {
-      'Practice 1': 'FP1', 'Practice 2': 'FP2', 'Practice 3': 'FP3',
-      'Qualifying': 'Q', 'Sprint Qualifying': 'SQ', 'Sprint Shootout': 'SQ',
-      'Sprint': 'S', 'Race': 'R'
-    };
-    for (const key in map) {
-      if (apiName.toLowerCase().includes(key.toLowerCase())) return map[key];
-    }
-    return 'R';
   }
 
   getSessionResult() {
@@ -173,10 +139,6 @@ export class RaceResult implements OnInit {
   /** La télémétrie (OpenF1) n'existe qu'à partir de 2023. */
   get hasDominance(): boolean {
     return this.sessionCode === 'Q' && this.season >= 2023;
-  }
-
-  getSeason(): number {
-    return this.raceService.selectedYear;
   }
 
   protected readonly NAME_TO_ISO = NAME_TO_ISO;

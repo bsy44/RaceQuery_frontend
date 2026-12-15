@@ -22,8 +22,8 @@
           class="custom-select"
           [ngModel]="sessionCode"
           (ngModelChange)="onSessionChange($event)">
-          @for (s of sessions; track s) {
-            <option [value]="sessionMapping[s]">{{ s }}</option>
+          @for (s of sessions; track s.code) {
+            <option [value]="s.code">{{ s.label }}</option>
           }
         </select>
         <div class="select-arrow"></div>
@@ -32,7 +32,7 @@
 
     <div class="race-program">
       @if (race) {
-        <a [routerLink]="['/races', getSeason(), slugify(race.gpName), 'details']"
+        <a [routerLink]="['/races', season, slugify(race.gpName), 'details']"
            [state]="{ round: race.round, race: race.gpName }"
            class="btn-program">
           <i class="fa-solid fa-calendar-days"></i>

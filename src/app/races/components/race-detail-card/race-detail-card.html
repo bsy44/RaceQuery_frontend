@@ -1,4 +1,4 @@
-<div class="session-card {{ getSessionClass(sessionName) }}">
+<div class="session-card {{ session.kind }}">
   <div class="date">
     <div class="day">
       {{ sessionDate + 'Z' | date:'d':undefined:'fr' }}
@@ -11,15 +11,14 @@
   <div class="separator"></div>
   <div class="session-info">
     <span class="title">
-      @if (sessionName.toLowerCase().includes('race') ||
-      (sessionName.toLowerCase().includes('sprint') && !sessionName.toLowerCase().includes('qualifying'))) {
+      @if (session.code === 'R' || session.code === 'S') {
         <i class="fa-solid fa-flag-checkered mr-1"></i>
       }
-      @else if (sessionName.toLowerCase().includes('qualifying')) {
+      @else if (session.code === 'Q' || session.code === 'SQ') {
         <i class="fa-solid fa-stopwatch mr-1"></i>
       }
 
-      {{ translateSessionName(sessionName, ind) }}
+      {{ session.label }}
     </span>
     <span class="time">{{ sessionDate + 'Z' | date:'HH:mm':undefined:'fr' }}</span>
   </div>

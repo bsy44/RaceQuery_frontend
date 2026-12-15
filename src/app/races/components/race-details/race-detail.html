@@ -23,11 +23,10 @@
     <div class="sessions-timeline">
       <h1 class="section-title">Programme <small class="timezone">Heure locale</small></h1>
       <div class="session-container">
-        @for (session of race.sessions; track session; let i = $index) {
+        @for (session of race.sessions; track session) {
           <app-race-detail-card
             [sessionName]="session.name"
-            [sessionDate]="session.utc_date"
-            [ind]="i">
+            [sessionDate]="session.utc_date">
           </app-race-detail-card>
         }
       </div>

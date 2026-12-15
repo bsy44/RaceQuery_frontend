@@ -44,3 +44,30 @@ export function slugify(name: string): string {
     .replace(/^-+|-+$/g, '');        // retire les tirets en trop
 }
 
+
+export interface SessionInfo {
+  /** Nom affiché. */
+  label: string;
+  /** Code de l'API des résultats (`/races/:season/:round/:code-results`). */
+  code: string;
+  /** Classe CSS de la carte du programme. */
+  kind: 'free-practice' | 'sprint' | 'quali' | 'race' | '';
+}
+
+/** Ordre important : « Sprint Qualifying » doit passer avant « Qualifying », « Sprint » avant « Race ». */
+const SESSIONS: { names: string[]; info: SessionInfo }[] = [
+  { names: ['practice 1', 'fp1'], info: { label: 'Essais libres 1', code: 'FP1', kind: 'free-practice' } },
+  { names: ['practice 2', 'fp2'], info: { label: 'Essais libres 2', code: 'FP2', kind: 'free-practice' } },
+  { names: ['practice 3', 'fp3'], info: { label: 'Essais libres 3', code: 'FP3', kind: 'free-practice' } },
+  { names: ['sprint qualifying', 'sprint shootout'], info: { label: 'Qualification sprint', code: 'SQ', kind: 'sprint' } },
+  { names: ['qualifying'], info: { label: 'Qualification', code: 'Q', kind: 'quali' } },
+  { names: ['sprint'], info: { label: 'Course sprint', code: 'S', kind: 'sprint' } },
+  { names: ['race'], info: { label: 'Course', code: 'R', kind: 'race' } },
+];
+
+/** Nom français, code et type d'une session d'après son nom dans l'API (« Sprint Qualifying »…). */
+export function sessionInfo(apiName: string): SessionInfo {
+  const name = apiName.toLowerCase();
+  return SESSIONS.find(session => session.names.some(n => name.includes(n)))?.info
+    ?? { label: apiName, code: 'R', kind: '' };
+}

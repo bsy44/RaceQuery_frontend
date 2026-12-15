@@ -20,7 +20,6 @@ describe('RaceCard', () => {
     component = fixture.componentInstance;
     component.sessionName = 'Race';
     component.sessionDate = '2026-09-06 13:00:00';
-    component.ind = 0;
     fixture.detectChanges();
   });
 
