@@ -45,16 +45,25 @@
   <div class="result-area">
     @if (hasStints && !isLoading) {
       <div class="tabs" role="tablist" aria-label="Vue de la session">
-        <button role="tab" type="button" [class.on]="!showStints" [attr.aria-selected]="!showStints" (click)="showStints = false">Classement</button>
-        <button role="tab" type="button" [class.on]="showStints" [attr.aria-selected]="showStints" (click)="showStints = true">Stratégie</button>
+        <button role="tab" type="button" [class.on]="tab === 'results'" [attr.aria-selected]="tab === 'results'" (click)="tab = 'results'">Classement</button>
+        <button role="tab" type="button" [class.on]="tab === 'stints'" [attr.aria-selected]="tab === 'stints'" (click)="tab = 'stints'">Stratégie</button>
+        @if (hasLaps) {
+          <button role="tab" type="button" [class.on]="tab === 'laps'" [attr.aria-selected]="tab === 'laps'" (click)="tab = 'laps'">Tours &amp; écarts</button>
+        }
       </div>
     }
     @if (isLoading) {
       <div class="loading-wrapper">
         <div class="spinner"></div>
       </div>
-    } @else if (showStints && hasStints) {
+    } @else if (tab === 'stints' && hasStints) {
       <app-race-stints [results]="raceList"></app-race-stints>
+    } @else if (tab === 'laps' && hasLaps) {
+      @defer {
+        <app-race-laps [results]="raceList"></app-race-laps>
+      } @placeholder {
+        <div class="loading-wrapper"><div class="spinner"></div></div>
+      }
     } @else {
       <app-session-result-table
         [sessionCode]="sessionCode"

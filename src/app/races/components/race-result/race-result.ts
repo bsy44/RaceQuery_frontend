@@ -7,6 +7,7 @@ import { RaceService } from '../../services/race-service';
 import { RaceModel } from '../../models/race.model';
 import { RaceSummary } from '../race-summary/race-summary';
 import { RaceStints } from '../race-stints/race-stints';
+import { RaceLaps } from '../race-laps/race-laps';
 import { slugify } from '../../utils/race-utils';
 import {NAME_TO_ISO} from '../../../shared/nationalities';
 
@@ -18,6 +19,7 @@ import {NAME_TO_ISO} from '../../../shared/nationalities';
     SessionResultTableComponent,
     RaceSummary,
     RaceStints,
+    RaceLaps,
     GoBackButton,
     RouterLink
   ],
@@ -33,7 +35,7 @@ export class RaceResult implements OnInit {
   race!: RaceModel;
   raceList: any[] = [];
   isLoading = false;
-  showStints = false;
+  tab: 'results' | 'laps' | 'stints' = 'results';
 
   sessionCode: string = 'FP1';
   sessions: string[] = [];
@@ -143,6 +145,10 @@ export class RaceResult implements OnInit {
 
   get hasStints(): boolean {
     return this.raceList.some(r => r.stints?.length);
+  }
+
+  get hasLaps(): boolean {
+    return this.raceList.some(r => r.lap_times?.length);
   }
 
   getSeason(): number {
