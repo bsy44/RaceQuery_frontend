@@ -9,6 +9,7 @@ Site de statistiques F1 en Angular 20 (composants standalone, signals, SSR). L'A
 - Le rechargement à chaud sert parfois du code périmé : `touch` le fichier modifié et attendre ~10 s avant de vérifier.
 
 ## Pièges connus
+- En production, l'API n'est pas un serveur : ce sont des fichiers JSON exportés par le back dans `racequery.fr/api/` ; `staticApiInterceptor` ajoute `.json` aux requêtes (`environment.staticApi`). Une nouvelle route du back doit être ajoutée à son export (`src/scripts/export_static_api.py`).
 - Les pages programme (`races/:season/:gp/details`) et résultats ne se chargent qu'en arrivant depuis le calendrier (`round` passé dans l'état de navigation) : ouvertes directement par URL, elles restent vides.
 - Graphiques : ECharts via `ngx-echarts`, rendu uniquement côté navigateur (`afterNextRender`), jamais côté serveur.
 - Couleurs des pilotes dans les graphiques : `getDriverColor` (`src/app/shared/team-colors.ts`).
