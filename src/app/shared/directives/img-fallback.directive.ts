@@ -5,7 +5,8 @@ import { Directive, ElementRef, HostListener, Input } from '@angular/core';
   standalone: true
 })
 export class ImgFallbackDirective {
-  @Input() appImgFallback: string = '';
+  /** Image de repli, ou plusieurs à essayer dans l'ordre. */
+  @Input() appImgFallback: string | string[] = '';
 
   constructor(private el: ElementRef) {}
 
@@ -18,7 +19,10 @@ export class ImgFallbackDirective {
       });
     }
 
-    this.el.nativeElement.src = this.appImgFallback;
-    this.el.nativeElement.onerror = null;
+    const fallbacks = [this.appImgFallback].flat();
+    const next = fallbacks[fallbacks.indexOf(this.el.nativeElement.getAttribute('src')) + 1];
+    if (next) {
+      this.el.nativeElement.src = next;
+    }
   }
 }

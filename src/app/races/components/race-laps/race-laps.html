@@ -1,0 +1,38 @@
+@if (drivers().length) {
+  <section class="laps-card" aria-labelledby="drivers-title">
+    <header class="laps-header">
+      <h2 id="drivers-title">Pilotes affichés</h2>
+      <div class="quick">
+        <button type="button" (click)="selectTop(5)">Top 5</button>
+        <button type="button" (click)="selectTop(10)">Top 10</button>
+        <button type="button" (click)="selectTop()">Tous</button>
+      </div>
+    </header>
+    <div class="chips">
+      @for (d of drivers(); track d.id) {
+        <button type="button" class="chip" [style.--c]="d.color" [attr.aria-pressed]="isSelected(d.id)"
+                [attr.aria-label]="d.name" (click)="toggle(d.id)">
+          <span class="swatch"></span>{{ d.code }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="laps-card" aria-labelledby="chart-title">
+    <header class="laps-header">
+      <h2 id="chart-title">{{ current().title }}</h2>
+      <div class="tabs" role="tablist" aria-label="Type de graphique">
+        @for (v of views; track v.id) {
+          <button role="tab" type="button" [class.on]="view() === v.id" [attr.aria-selected]="view() === v.id" (click)="view.set(v.id)">{{ v.label }}</button>
+        }
+      </div>
+    </header>
+    <div class="chart-scroll">
+      @if (isBrowser()) {
+        <div echarts class="chart" role="img" [attr.aria-label]="current().title + ', tour par tour'"
+             [options]="chartOptions()" [initOpts]="initOpts"></div>
+      }
+    </div>
+    <p class="note">{{ current().note }}</p>
+  </section>
+}

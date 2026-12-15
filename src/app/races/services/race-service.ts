@@ -4,6 +4,7 @@ import { environment } from '../../../environments/environment';
 import { RaceModel } from '../models/race.model';
 import { delay, map, Observable, of, tap } from 'rxjs';
 import { formatDateRange } from '../utils/race-utils';
+import { TrackDominance } from '../utils/track-dominance';
 
 @Injectable({
   providedIn: 'root'
@@ -52,6 +53,10 @@ export class RaceService {
       delay(500),
       tap(data => this.sessionCache.set(cacheKey, data))
     );
+  }
+
+  getTrackDominance(season: number, round: number): Observable<TrackDominance> {
+    return this.http.get<TrackDominance>(`${this.apiUrl}/races/${season}/${round}/track-dominance`);
   }
 
   setYear(year: number){

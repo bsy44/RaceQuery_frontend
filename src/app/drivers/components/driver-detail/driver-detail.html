@@ -1,37 +1,53 @@
-@if (driver) {
-  <div class="container">
-    <app-driver-hero
-      [season]="season"
-      [driver]="driver">
-    </app-driver-hero>
+<div class="container">
+  @if (driver) {
+    <app-driver-hero [season]="season" [driver]="driver"></app-driver-hero>
 
-    <div class="driver-season">
-      <h1 class="stats-title">Saison - {{ season }}</h1>
-      <div class="driver-stats">
-        <div class="driver-standing-container">
-          <div class="driver-standing">
-            <h2>Classement championnat</h2>
-            <div class="driver-position" [ngClass]="'pos-' + driver.position">
-              <span class="pos">{{ driver.position }}{{ driver.position === '1' ? 'er' : 'ème' }}</span>
-              <span class="points">{{ +driver.points }} pts</span>
-            </div>
-          </div>
+    @if (seasonResult) {
+      <section>
+        <h2 class="section-title">Résultats de la saison {{ season }}</h2>
+        <app-race-table-result [seasonResult]="seasonResult"></app-race-table-result>
+      </section>
+    }
+
+    <section>
+      <h2 class="section-title">Statistiques</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Course</h3>
+          <dl>
+            <div><dt>Grands Prix</dt><dd>{{ driver.total_races }}</dd></div>
+            <div><dt>Meilleur résultat</dt><dd>{{ driver.best_result || '-' }}</dd></div>
+            <div><dt>Arrivée moyenne</dt><dd>{{ (driver.avg_race_finish | number: '1.0-1') || '-' }}</dd></div>
+            <div><dt>Top 10</dt><dd>{{ driver.top10 }}</dd></div>
+            <div><dt>Abandons</dt><dd>{{ driver.dnf }}</dd></div>
+          </dl>
+        </div>
+
+        <div class="stat-card">
+          <h3>Qualifications</h3>
+          <dl>
+            <div><dt>Meilleur résultat</dt><dd>{{ driver.best_quali_result || '-' }}</dd></div>
+            <div><dt>Position moyenne</dt><dd>{{ (driver.avg_qualifying_finish | number: '1.0-1') || '-' }}</dd></div>
+            <div><dt>Passages en Q3</dt><dd>{{ driver.q3_appearance }}</dd></div>
+          </dl>
+        </div>
+
+        <div class="stat-card">
+          <h3>Sprint</h3>
+          <dl>
+            <div><dt>Victoires</dt><dd>{{ driver.sprint_win }}</dd></div>
+            <div><dt>Podiums</dt><dd>{{ driver.sprint_podium }}</dd></div>
+            <div><dt>Poles</dt><dd>{{ driver.sprint_pole }}</dd></div>
+          </dl>
         </div>
       </div>
+    </section>
+  } @else if (hasError) {
+    <div class="status">
+      <p>Impossible de charger ce pilote.</p>
+      <button type="button" (click)="load()">Réessayer</button>
     </div>
-
-    <div class="driver-result-container">
-      <h1 class="stats-title">Résultat saison</h1>
-      <div class="table-result">
-        <app-race-table-result
-          [seasonResult]="seasonResult">
-        </app-race-table-result>
-      </div>
-    </div>
-
-    <h1 class="stats-title">Statistique</h1>
-    <app-stats-section
-    [stats]="driver">
-    </app-stats-section>
-  </div>
-}
+  } @else {
+    <app-loading class="skeleton"></app-loading>
+  }
+</div>

@@ -1,0 +1,101 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 45px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 25px 20px 80px;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  padding-left: 15px;
+  border-left: 5px solid #FF1E1E;
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 22px 25px 12px;
+  background-color: #15151e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.stat-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.stat-card dl {
+  margin: 0;
+}
+
+.stat-card dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+  padding: 12px 0;
+}
+
+.stat-card dl div + div {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat-card dt {
+  font-size: 0.95rem;
+  color: #a0a0a0;
+}
+
+.stat-card dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.skeleton {
+  height: 500px;
+}
+
+.status {
+  padding: 100px 20px;
+  text-align: center;
+  color: #a0a0a0;
+}
+
+.status button {
+  padding: 12px 20px;
+  background-color: #FF1E1E;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .container {
+    gap: 35px;
+    padding: 22px 20px 60px; /* Mêmes marges que les autres pages */
+  }
+
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,31 @@
+<button
+  type="button"
+  class="trigger"
+  [class.open]="isOpen()"
+  [attr.aria-label]="label() + ' : ' + selectedName()"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())">
+  <span class="current">{{ selectedName() }}</span>
+  <span class="arrow"></span>
+</button>
+
+@if (isOpen()) {
+  <div class="options" role="group" [attr.aria-label]="label()">
+    @for (team of teams(); track team.id) {
+      <p class="team">
+        <span class="swatch" [style.background]="team.color"></span>
+        {{ team.name }}
+      </p>
+      @for (driver of team.drivers; track driver.driverId) {
+        <button
+          type="button"
+          class="option"
+          [class.selected]="driver.driverId === selectedId()"
+          [attr.aria-pressed]="driver.driverId === selectedId()"
+          (click)="choose(driver.driverId)">
+          {{ driver.fullName }}
+        </button>
+      }
+    }
+  </div>
+}

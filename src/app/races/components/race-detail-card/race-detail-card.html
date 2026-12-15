@@ -1,10 +1,10 @@
 <div class="session-card {{ getSessionClass(sessionName) }}">
   <div class="date">
     <div class="day">
-      {{ sessionDate + 'Z' | date:'d':'Europe/Paris':'fr' }}
+      {{ sessionDate + 'Z' | date:'d':undefined:'fr' }}
     </div>
     <div class="month">
-      {{ sessionDate + 'Z' | date:'MMM':'Europe/Paris':'fr' }}
+      {{ sessionDate + 'Z' | date:'MMM':undefined:'fr' }}
     </div>
   </div>
 
@@ -21,6 +21,6 @@
 
       {{ translateSessionName(sessionName, ind) }}
     </span>
-    <span class="time">{{ sessionDate + 'Z' | date:'HH:mm':'Europe/Paris':'fr' }}</span>
+    <span class="time">{{ sessionDate + 'Z' | date:'HH:mm':undefined:'fr' }}</span>
   </div>
 </div>

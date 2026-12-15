@@ -1,0 +1,35 @@
+@if (drivers.length) {
+  <section class="stints-card" aria-labelledby="stints-title">
+    <header class="stints-header">
+      <h2 id="stints-title">Stratégie</h2>
+      <ul class="legend">
+        @for (c of compounds; track c) {
+          <li><app-tyre [compound]="c"></app-tyre>{{ compoundName(c) }}</li>
+        }
+      </ul>
+    </header>
+
+    <div class="stints-scroll">
+      <ol class="stints-list">
+        @for (r of drivers; track r.DriverNumber) {
+          <li class="stint-row">
+            <span class="visually-hidden">{{ describe(r) }}</span>
+            <span class="driver" [style.border-left-color]="'#' + r.teamColor" aria-hidden="true">{{ r.last_name }}</span>
+            <app-tyre [compound]="r.stints![0].compound" aria-hidden="true"></app-tyre>
+            <div class="track" aria-hidden="true">
+              @for (s of r.stints!; track s.start; let last = $last) {
+                <div class="segment" [class]="s.compound.toLowerCase()"
+                     [style.left.%]="(s.start - 1) / totalLaps * 100"
+                     [style.width.%]="(s.end - s.start + 1) / totalLaps * 100"
+                     [title]="compoundName(s.compound) + ' : tours ' + s.start + ' à ' + s.end">
+                  @if (!last) { <span class="stop">{{ s.end }}</span> }
+                </div>
+              }
+            </div>
+            <span class="laps" aria-hidden="true">{{ r.stints![r.stints!.length - 1].end }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+}

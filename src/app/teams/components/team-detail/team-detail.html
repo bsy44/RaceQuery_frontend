@@ -1,38 +1,48 @@
 <div class="container">
-  @if (team){
-    <app-team-banner
-    [team]="team">
-    </app-team-banner>
+  @if (team) {
+    <app-team-banner [team]="team"></app-team-banner>
 
-    <h1 class="section-title">Pilotes</h1>
-    <div class="driver-section">
-      @for (driver of team.Team.drivers; track driver.driverId) {
-        <a [routerLink]="['/pilotes', year, driver.driverId]" class="link">
-          <app-team-driver-card
-            [driver]="driver">
-          </app-team-driver-card>
-        </a>
-      }
-    </div>
+    <section>
+      <h2 class="section-title">Pilotes</h2>
+      <div class="drivers">
+        <!-- L'API place en tête les 2 pilotes de la dernière course -->
+        @for (driver of team.Team.drivers.slice(0, 2); track driver.driverId) {
+          <a [routerLink]="['/pilotes', year, driver.driverId]" class="link">
+            <app-driver-card [driver]="driver" [season]="year"></app-driver-card>
+          </a>
+        }
+      </div>
+    </section>
 
-    <span class="separator" [ngClass]="team.Team.constructorId"></span>
+    <section>
+      <h2 class="section-title">Statistiques {{ year }}</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Grand Prix</h3>
+          <dl>
+            <div><dt>Arrivée moyenne</dt><dd>{{ (team.avg_race_finish | number: '1.0-1') || '-' }}</dd></div>
+            <div><dt>Qualification moyenne</dt><dd>{{ (team.avg_qualifying_finish | number: '1.0-1') || '-' }}</dd></div>
+            <div><dt>Top 10</dt><dd>{{ team.top10 }}</dd></div>
+            <div><dt>Abandons</dt><dd>{{ team.dnf }}</dd></div>
+          </dl>
+        </div>
 
-    <h1 class="section-title">Saison - {{ year }}</h1>
-    <div class="team-resume">
-      <div class="team-standing">
-        <h2>Classement championnat</h2>
-        <div class="team-position" [ngClass]="'pos-' + team.position">
-          <span class="pos">{{ team.position }}{{ team.position == '1' ? 'er' : 'ème' }}</span>
-          <span class="points">{{ +team.points }} pts</span>
+        <div class="stat-card">
+          <h3>Sprint</h3>
+          <dl>
+            <div><dt>Victoires</dt><dd>{{ team.sprint_win }}</dd></div>
+            <div><dt>Podiums</dt><dd>{{ team.sprint_podium }}</dd></div>
+            <div><dt>Poles</dt><dd>{{ team.sprint_pole }}</dd></div>
+          </dl>
         </div>
       </div>
+    </section>
+  } @else if (hasError) {
+    <div class="status">
+      <p>Impossible de charger cette écurie.</p>
+      <button type="button" (click)="load()">Réessayer</button>
     </div>
-
-    <h1 class="section-title">Statistique</h1>
-    <app-stats-section
-    [stats]="team">
-    </app-stats-section>
+  } @else {
+    <app-loading class="skeleton"></app-loading>
   }
 </div>
-
-

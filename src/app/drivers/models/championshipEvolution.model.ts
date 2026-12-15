@@ -18,3 +18,14 @@ export interface ChampionshipEvolutionModel {
   rounds: EvolutionRound[];
   drivers: DriverSeries[];
 }
+
+export interface TeamSeries {
+  team: string;
+  team_id: string;
+  points: (number | null)[];
+}
+
+export interface TeamEvolutionModel {
+  rounds: EvolutionRound[];
+  teams: TeamSeries[];
+}

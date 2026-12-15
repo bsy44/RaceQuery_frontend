@@ -1,30 +1,30 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { TeamDetailModel } from '../../models/teamDetail.model';
+import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DriverCard } from '../../../drivers/components/driver-card/driver-card';
+import { Loading } from '../../../shared/components/loading/loading';
+import { TeamDetailModel } from '../../models/teamDetail.model';
 import { TeamService } from '../../services/team-service';
-import { TeamDriverCard } from '../team-driver-card/team-driver-card';
 import { TeamBanner } from '../team-banner/team-banner';
-import {NgClass} from '@angular/common';
-import {StatsSection} from '../../../shared/components/stats-section/stats-section';
-import {ScrollTop} from "../../../shared/components/scroll-top/scroll-top";
 
 @Component({
   selector: 'app-team-standing-detail',
-    imports: [
-        TeamDriverCard,
-        TeamBanner,
-        RouterLink,
-        NgClass,
-        StatsSection
-    ],
+  imports: [
+    DecimalPipe,
+    RouterLink,
+    DriverCard,
+    Loading,
+    TeamBanner
+  ],
   templateUrl: './team-detail.html',
-  styleUrl: './team-detail.css',
+  styleUrls: ['../../../shared/styles/detail-page.css', './team-detail.css'],
 })
 export class TeamDetail implements OnInit {
   private teamService = inject(TeamService)
   year!: number;
   idTeam!: string;
-  team!: TeamDetailModel;
+  team?: TeamDetailModel;
+  hasError = false;
 
   constructor(
     private route: ActivatedRoute
@@ -40,9 +40,12 @@ export class TeamDetail implements OnInit {
   }
 
   load(){
-    this.teamService.getTeamDetail(this.idTeam, this.year).subscribe((result) => {
-      this.team = result;
-    })
+    this.hasError = false;
+
+    this.teamService.getTeamDetail(this.idTeam, this.year).subscribe({
+      next: result => this.team = result,
+      error: () => this.hasError = true
+    });
   }
 
 }

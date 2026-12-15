@@ -2,7 +2,7 @@
   max-width: 1600px;
   margin-inline: auto;
   margin-bottom: 100px;
-  padding: 1rem;
+  padding: 9px 20px 1rem; /* Mêmes marges que les autres pages */
 }
 
 .page-header {
@@ -19,7 +19,7 @@
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  font-size: 2.5rem;
+  font-size: 3.5rem;
   border-radius: 50%;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   flex-shrink: 0;
@@ -120,6 +120,10 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding-top: 26px;
+  }
+
   .page-header {
     padding: 15px 0;
     align-items: flex-start;
@@ -132,8 +136,8 @@
   }
 
   .flag-round {
-    font-size: 2.5rem;
-    top: 15px;
+    font-size: 3rem;
+    top: 10px;
     transform: none;
   }
 
@@ -179,3 +183,37 @@
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 20px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: #11141b;
+  border: 1px solid #3f4351;
+}
+
+.tabs button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8d9096;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tabs button:hover {
+  color: #fff;
+}
+
+.tabs button.on {
+  background-color: #FF1E1E;
+  color: #fff;
+}

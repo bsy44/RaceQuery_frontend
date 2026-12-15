@@ -1,0 +1,150 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.laps-card {
+  border-radius: 8px;
+  background-color: #15151e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.laps-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  background-color: #1c1f2e;
+  border-bottom: 3px solid #FF1E1E;
+}
+
+.laps-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.quick {
+  display: flex;
+  gap: 8px;
+}
+
+.quick button,
+.tabs button,
+.chip {
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.quick button {
+  padding: 8px 16px;
+  border: 1px solid #3f4351;
+  border-radius: 999px;
+  background-color: #11141b;
+  color: #e6e6e6;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.quick button:hover {
+  border-color: #FF1E1E;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #3f4351;
+  border-radius: 999px;
+  background: transparent;
+  color: #6c6f78;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.95rem;
+}
+
+.chip .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: var(--c);
+  opacity: 0.35;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--c);
+  background-color: color-mix(in srgb, var(--c) 15%, transparent);
+  color: #fff;
+}
+
+.chip[aria-pressed="true"] .swatch {
+  opacity: 1;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: #11141b;
+  border: 1px solid #3f4351;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8d9096;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tabs button:hover {
+  color: #fff;
+}
+
+.tabs button.on {
+  background-color: #FF1E1E;
+  color: #fff;
+}
+
+.quick button:focus-visible,
+.tabs button:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chart {
+  min-width: 800px;
+  height: 640px;
+}
+
+.note {
+  margin: 0;
+  padding: 0 15px 15px;
+  font-size: 0.95rem;
+  color: #8d9096;
+}

@@ -1,0 +1,84 @@
+<app-page-header
+  [title]="'Face à face'"
+  [subtitle]="'Saison - ' + selectedYear"
+  [years]="years"
+  [selectedYear]="selectedYear"
+  [showBackButton]="true"
+  (selectedYearChange)="onYearChange($event)">
+</app-page-header>
+
+<div class="container">
+  @if (duo(); as duo) {
+    <div class="teams" role="group" aria-label="Comparer deux coéquipiers">
+      @for (team of teams(); track team.id) {
+        @if (team.drivers.length > 1) {
+          <button
+            type="button"
+            class="team-chip"
+            [class.active]="team.id === activeTeamId()"
+            [attr.aria-pressed]="team.id === activeTeamId()"
+            (click)="selectTeam(team)">
+            <span class="swatch" [style.background]="team.color"></span>
+            {{ team.name }}
+          </button>
+        }
+      }
+    </div>
+
+    <section class="card" [style.--left]="duo[0].color" [style.--right]="duo[1].color">
+      <div class="duo">
+        @for (item of duo; track item.side) {
+          <div class="driver" [style.--color]="item.color">
+              <img class="avatar"
+                [src]="'/drivers/' + selectedYear + '/' + item.driver.driverId + '.png'"
+                alt=""
+                [appImgFallback]="['/driver-profile/' + selectedYear + '/' + item.driver.driverId + '.png', '/drivers/default.png']">
+            <h2 class="name">{{ item.driver.fullName }}</h2>
+            <p class="team">{{ item.driver.team }}</p>
+
+            <app-driver-picker
+              [label]="item.side === 0 ? 'Pilote de gauche' : 'Pilote de droite'"
+              [teams]="teams()"
+              [selectedId]="item.driver.driverId"
+              (selectedIdChange)="selectDriver(item.side, $event)">
+            </app-driver-picker>
+          </div>
+        }
+        <span class="versus" aria-hidden="true">VS</span>
+      </div>
+
+      @if (hasError()) {
+        <p class="message">Impossible de charger les statistiques de ces pilotes.</p>
+      } @else if (isLoading()) {
+        <div class="skeleton"><app-loading></app-loading></div>
+      } @else {
+        <dl class="rows">
+          @for (row of rows(); track row.label) {
+            <div class="row">
+              <dt class="label">
+                {{ row.label }}
+                @if (row.hint) {
+                  <small>{{ row.hint }}</small>
+                }
+              </dt>
+              <dd class="value" [class.leader]="row.leader === 0">{{ row.values[0] ?? '-' }}</dd>
+              <dd class="bar" aria-hidden="true">
+                <span class="half left"><span class="fill" [style.width.%]="row.fills[0]"></span></span>
+                <span class="half right"><span class="fill" [style.width.%]="row.fills[1]"></span></span>
+              </dd>
+              <dd class="value" [class.leader]="row.leader === 1">{{ row.values[1] ?? '-' }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </section>
+  } @else if (hasError()) {
+    <p class="message">Impossible de charger les pilotes de la saison {{ selectedYear }}.</p>
+  } @else if (isLoading()) {
+    <div class="skeleton"><app-loading></app-loading></div>
+  } @else {
+    <p class="message">Aucun pilote à comparer pour la saison {{ selectedYear }}.</p>
+  }
+</div>
+
+<app-scroll-top></app-scroll-top>

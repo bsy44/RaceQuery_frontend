@@ -1,0 +1,141 @@
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  margin-top: auto;
+}
+
+button {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #FF1E1E;
+  outline-offset: -2px;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  background-color: #111215;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.trigger:hover {
+  background-color: #151922;
+}
+
+.trigger:hover,
+.trigger.open {
+  border-color: #FF1E1E;
+}
+
+.current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex-shrink: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #FF1E1E;
+  transition: transform 0.3s ease;
+}
+
+.open .arrow {
+  transform: rotate(180deg);
+}
+
+.options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: #111215;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  scrollbar-width: none;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: left;
+  color: #a0a0a0;
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.option {
+  padding: 10px 14px 10px 30px;
+  background: none;
+  color: #c0c0c0;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.option:hover {
+  background-color: rgba(255, 30, 30, 0.2);
+  color: #fff;
+}
+
+.option.selected {
+  background-color: #FF1E1E;
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .trigger {
+    padding: 11px 10px;
+    font-size: 0.75rem;
+  }
+
+  .option {
+    padding-left: 14px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .options {
+    animation: none;
+  }
+}

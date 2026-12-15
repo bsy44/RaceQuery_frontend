@@ -3,7 +3,7 @@ export interface SeasonResult {
   gps: string[];
   results: {
     [driver: string]: {
-      [gp: string]: number | null;
+      [gp: string]: number | string | null;
     };
   };
 }

@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 
 import { TeamStanding } from './teamStanding';
 
@@ -8,7 +11,8 @@ describe('Teams', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TeamStanding]
+      imports: [TeamStanding],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])]
     })
     .compileComponents();
 

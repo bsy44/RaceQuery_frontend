@@ -65,9 +65,7 @@
 
               <td class="cell-tyre">
                 @if (r.tyre) {
-                  <div class="pirelli-tyre" [ngClass]="getTyreClass(r.tyre)" title="{{ r.tyre }}">
-                    <span class="tyre-letter">{{ getTyreLetter(r.tyre) }}</span>
-                  </div>
+                  <app-tyre [compound]="r.tyre"></app-tyre>
                 } @else {
                   <span>-</span>
                 }
@@ -80,9 +78,7 @@
 
               <td class="cell-tyre">
                 @if (r.tyre) {
-                  <div class="pirelli-tyre" [ngClass]="getTyreClass(r.tyre)" title="{{ r.tyre }}">
-                    <span class="tyre-letter">{{ getTyreLetter(r.tyre) }}</span>
-                  </div>
+                  <app-tyre [compound]="r.tyre"></app-tyre>
                 } @else {
                   <span>-</span>
                 }
@@ -104,9 +100,7 @@
 
               <td class="cell-tyre">
                 @if (r.tyre) {
-                  <div class="pirelli-tyre" [ngClass]="getTyreClass(r.tyre)" title="{{ r.tyre }}">
-                    <span class="tyre-letter">{{ getTyreLetter(r.tyre) }}</span>
-                  </div>
+                  <app-tyre [compound]="r.tyre"></app-tyre>
                 } @else {
                   <span>-</span>
                 }

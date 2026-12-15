@@ -6,6 +6,9 @@ import { GoBackButton } from '../../../shared/components/go-back-button/go-back-
 import { RaceService } from '../../services/race-service';
 import { RaceModel } from '../../models/race.model';
 import { RaceSummary } from '../race-summary/race-summary';
+import { RaceStints } from '../race-stints/race-stints';
+import { RaceLaps } from '../race-laps/race-laps';
+import { TrackDominanceMap } from '../track-dominance/track-dominance';
 import { slugify } from '../../utils/race-utils';
 import {NAME_TO_ISO} from '../../../shared/nationalities';
 
@@ -16,6 +19,9 @@ import {NAME_TO_ISO} from '../../../shared/nationalities';
     FormsModule,
     SessionResultTableComponent,
     RaceSummary,
+    RaceStints,
+    RaceLaps,
+    TrackDominanceMap,
     GoBackButton,
     RouterLink
   ],
@@ -31,6 +37,7 @@ export class RaceResult implements OnInit {
   race!: RaceModel;
   raceList: any[] = [];
   isLoading = false;
+  tab: 'results' | 'laps' | 'stints' | 'dominance' = 'results';
 
   sessionCode: string = 'FP1';
   sessions: string[] = [];
@@ -136,6 +143,19 @@ export class RaceResult implements OnInit {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
+  }
+
+  get hasStints(): boolean {
+    return this.raceList.some(r => r.stints?.length);
+  }
+
+  get hasLaps(): boolean {
+    return this.raceList.some(r => r.lap_times?.length);
+  }
+
+  /** La télémétrie (OpenF1) n'existe qu'à partir de 2023. */
+  get hasDominance(): boolean {
+    return this.sessionCode === 'Q' && this.season >= 2023;
   }
 
   getSeason(): number {

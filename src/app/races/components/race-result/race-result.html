@@ -43,10 +43,34 @@
   </div>
 
   <div class="result-area">
+    @if ((hasStints || hasDominance) && !isLoading) {
+      <div class="tabs" role="tablist" aria-label="Vue de la session">
+        <button role="tab" type="button" [class.on]="tab === 'results'" [attr.aria-selected]="tab === 'results'" (click)="tab = 'results'">Classement</button>
+        @if (hasStints) {
+          <button role="tab" type="button" [class.on]="tab === 'stints'" [attr.aria-selected]="tab === 'stints'" (click)="tab = 'stints'">Stratégie</button>
+        }
+        @if (hasLaps) {
+          <button role="tab" type="button" [class.on]="tab === 'laps'" [attr.aria-selected]="tab === 'laps'" (click)="tab = 'laps'">Tours &amp; écarts</button>
+        }
+        @if (hasDominance) {
+          <button role="tab" type="button" [class.on]="tab === 'dominance'" [attr.aria-selected]="tab === 'dominance'" (click)="tab = 'dominance'">Track dominance</button>
+        }
+      </div>
+    }
     @if (isLoading) {
       <div class="loading-wrapper">
         <div class="spinner"></div>
       </div>
+    } @else if (tab === 'stints' && hasStints) {
+      <app-race-stints [results]="raceList"></app-race-stints>
+    } @else if (tab === 'laps' && hasLaps) {
+      @defer {
+        <app-race-laps [results]="raceList"></app-race-laps>
+      } @placeholder {
+        <div class="loading-wrapper"><div class="spinner"></div></div>
+      }
+    } @else if (tab === 'dominance' && hasDominance) {
+      <app-track-dominance [season]="season" [round]="round" [results]="raceList"></app-track-dominance>
     } @else {
       <app-session-result-table
         [sessionCode]="sessionCode"

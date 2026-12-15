@@ -8,16 +8,23 @@
 </app-page-header>
 
 <div class="evolution-container">
-  @if (drivers().length > 0) {
-    <app-driver-filter [options]="driverOptions()" [(selected)]="selectedIds"></app-driver-filter>
-  }
+  <div class="controls">
+    <div class="view-switch" role="group" aria-label="Championnat affiché">
+      <button type="button" [attr.aria-pressed]="view() === 'drivers'" (click)="onViewChange('drivers')">Pilotes</button>
+      <button type="button" [attr.aria-pressed]="view() === 'teams'" (click)="onViewChange('teams')">Constructeurs</button>
+    </div>
+
+    @if (view() === 'drivers' && lines().length > 0) {
+      <app-driver-filter [options]="driverOptions()" [(selected)]="selectedIds"></app-driver-filter>
+    }
+  </div>
 
   <div class="chart-card">
     @if (hasError()) {
       <p class="message">Impossible de charger l'évolution du championnat.</p>
     } @else if (isLoading() || !isBrowser()) {
       <app-loading></app-loading>
-    } @else if (drivers().length === 0) {
+    } @else if (lines().length === 0) {
       <p class="message">Aucune course disputée pour la saison {{ selectedYear }}.</p>
     } @else {
       <div class="chart-scroll">
@@ -25,7 +32,7 @@
           echarts
           class="chart"
           role="img"
-          [attr.aria-label]="'Points cumulés des pilotes manche par manche, saison ' + selectedYear"
+          [attr.aria-label]="'Points cumulés des ' + (view() === 'drivers' ? 'pilotes' : 'constructeurs') + ' manche par manche, saison ' + selectedYear"
           [options]="chartOptions()"
           [initOpts]="initOpts">
         </div>

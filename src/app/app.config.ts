@@ -6,7 +6,8 @@ import {
 } from '@angular/core';
 import {provideRouter, withInMemoryScrolling} from '@angular/router';
 import { routes } from './app.routes';
-import { provideHttpClient, withFetch } from "@angular/common/http";
+import { provideHttpClient, withFetch, withInterceptors } from "@angular/common/http";
+import { staticApiInterceptor } from './core/interceptors/static-api.interceptor';
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 import {provideClientHydration, withEventReplay, withHttpTransferCacheOptions} from '@angular/platform-browser';
@@ -25,7 +26,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled'
       }
     )),
-    provideHttpClient(withFetch()),
+    provideHttpClient(withFetch(), withInterceptors([staticApiInterceptor])),
     {
       provide: LOCALE_ID, useValue: 'fr'
     }, provideClientHydration(

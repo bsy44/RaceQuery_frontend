@@ -11,7 +11,7 @@
   @defer (when drivers.length > 0) {
     @for (driver of drivers; track driver.driverId) {
       <a [routerLink]="['/pilotes', selectedYear, driver.driverId]" class="link">
-        <app-driver-card [driver]="driver"></app-driver-card>
+        <app-driver-card [driver]="driver" [season]="selectedYear"></app-driver-card>
       </a>
     }
   } @placeholder {

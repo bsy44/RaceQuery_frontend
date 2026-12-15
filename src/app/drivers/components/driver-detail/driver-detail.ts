@@ -1,33 +1,31 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { DriverService } from '../../services/driver.service';
+import { DecimalPipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { DriverService } from '../../services/driver.service';
 import { DriverStats } from '../../models/driverStats.model';
-import { NgClass } from '@angular/common';
-import { NAME_TO_ISO } from '../../../shared/nationalities';
 import { SeasonResult } from '../../models/season-result.model';
 import { RaceTableResult } from '../race-table-result/race-table-result';
 import { DriverHero } from '../driver-hero/driver-hero';
-import {StatsSection} from '../../../shared/components/stats-section/stats-section';
-import {ScrollTop} from '../../../shared/components/scroll-top/scroll-top';
+import { Loading } from '../../../shared/components/loading/loading';
 
 @Component({
   selector: 'app-driver-standing-detail',
   imports: [
-    NgClass,
+    DecimalPipe,
     RaceTableResult,
     DriverHero,
-    StatsSection
+    Loading
   ],
   templateUrl: './driver-detail.html',
-  styleUrl: './driver-detail.css',
+  styleUrl: '../../../shared/styles/detail-page.css',
 })
 export class DriverDetail implements OnInit {
-  protected readonly NAME_TO_ISO = NAME_TO_ISO;
   private driverService = inject(DriverService);
   driverId!: string;
   season!: number;
-  seasonResult!: SeasonResult;
-  driver!: DriverStats;
+  seasonResult?: SeasonResult;
+  driver?: DriverStats;
+  hasError = false;
 
   constructor(
     private route: ActivatedRoute
@@ -40,13 +38,18 @@ export class DriverDetail implements OnInit {
   }
 
   load(){
-    this.driverService.getDriverStats(this.season, this.driverId).subscribe((data) => {
-      this.driver = data
+    this.hasError = false;
+
+    this.driverService.getDriverStats(this.season, this.driverId).subscribe({
+      next: data => this.driver = data,
+      error: () => this.hasError = true
     });
 
-    this.driverService.getSeasonResult(this.season, this.driverId).subscribe((data) => {
-      this.seasonResult = data;
-    })
+    // Sans les résultats, la page reste utile : seule leur section est masquée
+    this.driverService.getSeasonResult(this.season, this.driverId).subscribe({
+      next: data => this.seasonResult = data,
+      error: () => this.seasonResult = undefined
+    });
   }
 
 }

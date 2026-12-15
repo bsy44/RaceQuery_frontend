@@ -1,0 +1,45 @@
+<section class="dominance-card" aria-labelledby="dominance-title">
+  <header class="dominance-header">
+    <h2 id="dominance-title">Track dominance</h2>
+    @if (data()?.drivers?.length) {
+      <div class="pickers">
+        @for (side of sides; track side) {
+          <select [style.--c]="colors()[side]" [attr.aria-label]="'Pilote ' + (side + 1)"
+                  [ngModel]="selected()[side]" (ngModelChange)="pick(side, $event)">
+            @for (d of data()!.drivers; track d.code) {
+              <option [value]="d.code" [disabled]="d.code === selected()[1 - side]">{{ d.code }}</option>
+            }
+          </select>
+        }
+      </div>
+    }
+  </header>
+
+  @if (!data()) {
+    <div class="loading-wrapper"><div class="spinner"></div></div>
+  } @else if (!segments().length) {
+    <p class="note">Télémétrie indisponible pour cette qualification.</p>
+  } @else {
+    <ul class="legend">
+      @for (side of sides; track side) {
+        <li [style.--c]="colors()[side]">
+          <span class="swatch"></span>
+          <strong>{{ pair()[side]!.code }}</strong>
+          <span class="time">{{ formatLapTime(pair()[side]!.lap_ms) }}</span>
+          @if (pair()[side]!.lap_ms > pair()[1 - side]!.lap_ms) {
+            <span class="gap">+{{ ((pair()[side]!.lap_ms - pair()[1 - side]!.lap_ms) / 1000).toFixed(3) }} s</span>
+          }
+          <span class="share">{{ shares()[side] }} % de la piste</span>
+        </li>
+      }
+    </ul>
+    <svg class="map" [attr.viewBox]="viewBox()" role="img"
+         [attr.aria-label]="'Carte du circuit : ' + pair()[0]!.code + ' plus rapide sur ' + shares()[0] + ' % de la piste, ' + pair()[1]!.code + ' sur ' + shares()[1] + ' %'">
+      <polyline class="outline" [attr.points]="outline()" />
+      @for (s of segments(); track $index) {
+        <polyline [attr.points]="s.points" [attr.stroke]="colors()[s.winner]" />
+      }
+      <polyline class="start" [attr.points]="data()!.track[0][0] + ',' + -data()!.track[0][1] + ' ' + data()!.track[0][0] + ',' + -data()!.track[0][1]" />
+    </svg>
+  }
+</section>

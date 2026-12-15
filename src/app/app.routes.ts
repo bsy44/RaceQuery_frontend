@@ -10,11 +10,13 @@ import { Team } from './teams/components/team/team';
 import { TeamDetail } from './teams/components/team-detail/team-detail';
 import { DriverDetail } from './drivers/components/driver-detail/driver-detail';
 import { Driver } from './drivers/components/driver/driver';
+import { HeadToHead } from './drivers/components/head-to-head/head-to-head';
 import {Error} from './core/components/error/error';
 
 export const routes: Routes = [
   {path: 'home', component: Dashboard},
   {path: 'pilotes', component: Driver},
+  {path: 'pilotes/face-to-face', component: HeadToHead},
   {path: 'pilotes/:season/:driverId', component: DriverDetail},
   {path: 'driver/standings', component: DriverStanding},
   {path: 'teams', component: Team},

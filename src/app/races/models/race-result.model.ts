@@ -16,4 +16,16 @@ interface RaceResultModel {
   teamColor?: string;
   time?: string;
   tyre: string;
+  stints?: Stint[];
+  code?: string;
+  /** Temps de chaque tour en ms (index 0 = tour 1), null quand la donnée manque. */
+  lap_times?: (number | null)[];
+  /** Heure de séance en ms à la fin de chaque tour. */
+  lap_ends?: (number | null)[];
+}
+
+interface Stint {
+  compound: string;
+  start: number;
+  end: number;
 }

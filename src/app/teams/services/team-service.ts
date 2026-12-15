@@ -4,6 +4,7 @@ import { TeamModel } from '../models/team.model';
 import {delay, Observable, of, tap} from 'rxjs';
 import { TeamDetailModel } from '../models/teamDetail.model';
 import {environment} from '../../../environments/environment';
+import { TeamEvolutionModel } from '../../drivers/models/championshipEvolution.model';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,7 @@ import {environment} from '../../../environments/environment';
 export class TeamService {
   private apiUrl = environment.API_URL;
   private cache = new Map<number, TeamModel[]>();
+  private evolutionCache = new Map<number, TeamEvolutionModel>();
 
   years: number[] = [];
   selectedYear: number = new Date().getFullYear();
@@ -42,6 +44,16 @@ export class TeamService {
 
   getTeamDetail(teamId: string, season: number): Observable<TeamDetailModel> {
     return this.http.get<TeamDetailModel>(`${this.apiUrl}/teams/${season}/${teamId}/stats`);
+  }
+
+  getChampionshipEvolution(season: number): Observable<TeamEvolutionModel> {
+    if (this.evolutionCache.has(season)) {
+      return of(this.evolutionCache.get(season)!);
+    }
+
+    return this.http.get<TeamEvolutionModel>(`${this.apiUrl}/teams/${season}/championship-evolution`).pipe(
+      tap(data => this.evolutionCache.set(season, data))
+    );
   }
 
   setYear(year: number){

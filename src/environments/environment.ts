@@ -1,4 +1,6 @@
 export const environment = {
   production: true,
-  API_URL: 'https://racequery.onrender.com'
+  // API exportée en fichiers JSON statiques à côté du site (voir staticApiInterceptor)
+  API_URL: '/api',
+  staticApi: true
 };
