@@ -21,6 +21,13 @@ export class TableStanding {
     return NAME_TO_ISO[driverNationality] || 'un';
   }
 
+  getFirstName(fullName: string, familyName: string): string {
+    if (!fullName) return '';
+    return familyName && fullName.endsWith(familyName)
+      ? fullName.slice(0, -familyName.length).trim()
+      : fullName.split(' ').slice(0, -1).join(' ');
+  }
+
   getLastName(fullName: string): string {
     if (!fullName) return '';
     const parts = fullName.split(' ');
