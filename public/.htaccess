@@ -32,3 +32,8 @@ ErrorDocument 404 /index.html
     Header always merge Vary Accept
   </FilesMatch>
 </IfModule>
+
+# Fichier de suivi de FTP-Deploy-Action : liste tout le serveur, ne doit pas être public
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
