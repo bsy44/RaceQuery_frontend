@@ -4,7 +4,8 @@
     <tr>
       @for (col of columns; track col) {
         @if (col !== 'Évo.') {
-          <th [class.mobile-hidden]="col === 'Écurie' && tableType !== 'teams'">
+          <th [class.mobile-hidden]="col === 'Écurie' && tableType !== 'teams'"
+              [class.points-head]="col === 'Points'">
             {{ col }}
           </th>
         }
@@ -24,34 +25,34 @@
 
       @else {
         @for (row of data; track $index) {
-          <tr>
+          <tr [ngClass]="tableType === 'teams' ? row.Team.constructorId : row.constructorId">
             @if (columns.includes('Pos.')) {
               <td class="pos-cell">
                 <div class="pos-wrapper">
                   <span class="rank">{{ row.position }}</span>
-                  @if (row.evolution > 0){ <span class="trend up"><i class="fa-solid fa-caret-up"></i> {{ row.evolution }}</span> }
-                  @else if (row.evolution < 0){ <span class="trend down"><i class="fa-solid fa-caret-down"></i> {{ Math.abs(row.evolution) }}</span> }
+                  @if (row.evolution > 0){ <span class="trend up"><i class="fa-solid fa-caret-up"></i>{{ row.evolution }}</span> }
+                  @else if (row.evolution < 0){ <span class="trend down"><i class="fa-solid fa-caret-down"></i>{{ Math.abs(row.evolution) }}</span> }
                 </div>
               </td>
             }
 
             @if (columns.includes('Pilote')) {
-              <td class="driver-cell" [ngClass]="row.constructorId">
-                <span class="fi fi-{{ getDriverFlag(row.nationality) }} flag-icon"></span>
-                <span class="driver-full">{{ row.fullName }}</span>
-                <span class="driver-short">{{ row.familyName || getLastName(row.fullName) }}</span>
-
-                <div class="driver-info-group">
-                  <span class="driver-team-mobile">{{ row.team }}</span>
+              <td class="driver-cell">
+                <div class="driver-wrapper">
+                  <span class="fi fi-{{ getDriverFlag(row.nationality) }} flag-icon"></span>
+                  <div class="driver-info-group">
+                    <span class="driver-name">
+                      <span class="first-name">{{ getFirstName(row.fullName, row.family_name) }}</span>
+                      <span class="last-name">{{ row.family_name || getLastName(row.fullName) }}</span>
+                    </span>
+                    <span class="driver-team-mobile">{{ row.team }}</span>
+                  </div>
                 </div>
               </td>
             }
 
             @if (columns.includes('Écurie')) {
-              <td class="team-cell"
-                  [class.mobile-hidden]="tableType !== 'teams'"
-                  [ngClass]="tableType === 'teams' ? row.Team.constructorId : row.constructorId">
-
+              <td class="team-cell" [class.mobile-hidden]="tableType !== 'teams'">
                 <div class="team-wrapper">
                     @if (tableType === 'teams') {
                       <img src="/logos/{{ row.Team.constructorId }}.avif" class="team-logo" alt="logo team">
@@ -65,13 +66,14 @@
             }
 
             @if (columns.includes('Points')) {
-              <td>
-                  <span class="points-wrapper">
-                    {{ +row.points }}
-                    @if (row.points_diff > 0) {
-                      <span id="diff-points"> -{{ +row.points_diff }} </span>
-                    }
-                  </span>
+              <td class="points-cell">
+                <span class="points">{{ +row.points }}</span>
+                @if (row.points_diff > 0) {
+                  <span class="diff-points">-{{ +row.points_diff }}</span>
+                } @else {
+                  <!-- Garde les points du leader alignés avec ceux des autres -->
+                  <span class="diff-points empty" aria-hidden="true"></span>
+                }
               </td>
             }
           </tr>
